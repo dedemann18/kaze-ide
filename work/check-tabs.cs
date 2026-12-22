@@ -49,6 +49,32 @@ class CheckTabs {
         using(var f=Open()){Check(f,a,a);f.Close();}
         File.Delete(a);
         using(var f=Open()){Check(f,null,new string[]{null});f.Close();}
+        using(var f=Open()){
+            for(int i=0;i<2;i++)window.GetMethod("NewFile",flags).Invoke(f,null);
+            f.Close();
+        }
+        using(var f=Open()){
+            Check(f,null,null,null,null);
+            var docs=(IList)Field(f,"files");
+            for(int i=0;i<3;i++)
+                if((string)Field(docs[i],"Name")!="untitled"+(i+1)+".kaze")throw new Exception("Wrong blank name");
+            if(Field(f,"active")!=docs[2])throw new Exception("Wrong blank selected");
+            window.GetMethod("CloseDoc",flags).Invoke(f,new[]{docs[1]});
+            f.Close();
+        }
+        using(var f=Open(b)){Check(f,b,null,null,b);f.Close();}
+        using(var f=Open()){
+            Check(f,b,null,null,b);
+            var docs=(IList)Field(f,"files");
+            if((string)Field(docs[1],"Name")!="untitled3.kaze")throw new Exception("Renumbered blanks");
+            window.GetMethod("Example",flags).Invoke(f,new object[]{"primes.kaze"});
+            f.Close();
+        }
+        using(var f=Open()){
+            Check(f,null,null,null,b,null);
+            if((string)Field(Field(f,"active"),"Name")!="primes.kaze")throw new Exception("Lost example");
+            f.Close();
+        }
         File.Delete(b);
         File.Delete(Path.Combine(folder,"tabs.txt"));
         Console.WriteLine("Passed tab order, selection, disk refresh, no autorun, direct open, closed and missing files.");

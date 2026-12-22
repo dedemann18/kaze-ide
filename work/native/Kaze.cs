@@ -620,16 +620,20 @@ sealed partial class KazeWindow : Form {
         return path!=null && (path.EndsWith(".kaze",StringComparison.OrdinalIgnoreCase)
             || path.EndsWith(".kz",StringComparison.OrdinalIgnoreCase));
     }
-    // The first line is the selected path. The rest are the tabs in display order.
-    // Store paths only. Unsaved text belongs to the separate draft recovery system.
+    // Keep saved paths compatible with earlier sessions. Never store discarded edits.
+    static string TabKey(Document doc) {
+        if(doc==null)return "";
+        if(doc.Path!=null)return IsProgram(doc.Path)?doc.Path:"";
+        return doc.Name=="recovered.kz" ? "" : "tab:"+doc.Name;
+    }
     void SaveTabs() {
         string temp=null;
         try {
             Directory.CreateDirectory(storage);
             string path=Path.Combine(storage,"tabs.txt");
             temp=Path.Combine(storage,Path.GetRandomFileName());
-            var tabs=files.Where(d=>IsProgram(d.Path)).Select(d=>d.Path);
-            File.WriteAllLines(temp,new[]{active==null ? "" : active.Path ?? ""}.Concat(tabs));
+            var tabs=files.Select(TabKey).Where(key=>key.Length!=0);
+            File.WriteAllLines(temp,new[]{TabKey(active)}.Concat(tabs));
             if(File.Exists(path))File.Replace(temp,path,null);
             else File.Move(temp,path);
         } catch(IOException){} catch(UnauthorizedAccessException){}
@@ -645,7 +649,16 @@ sealed partial class KazeWindow : Form {
         catch(IOException){return true;}catch(UnauthorizedAccessException){return true;}
         var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(string file in lines.Skip(1)){
-            if(!IsProgram(file)||!seen.Add(file)||!File.Exists(file))continue;
+            if(!seen.Add(file))continue;
+            if(file.StartsWith("tab:",StringComparison.Ordinal)){
+                string name=file.Substring(4);
+                if(System.Text.RegularExpressions.Regex.IsMatch(name,@"^untitled[1-9][0-9]*\.kaze$"))
+                    Add(name,"",null,false);
+                else if(name.Length>5 && Resources.Read("examples.txt").Split('\n').Any(row=>row.Split('|')[0]+".kaze"==name))
+                    Add(name,Resources.Read(name),null,false);
+                continue;
+            }
+            if(!IsProgram(file)||!File.Exists(file))continue;
             string source;
             try { source=File.ReadAllText(file,new UTF8Encoding(false,true)); }
             catch(IOException){continue;}catch(UnauthorizedAccessException){continue;}
@@ -653,7 +666,7 @@ sealed partial class KazeWindow : Form {
             Add(Path.GetFileName(file),source,file,false);
         }
         if(files.Count>0)SelectDoc(files.FirstOrDefault(d=>
-            String.Equals(d.Path,lines[0],StringComparison.OrdinalIgnoreCase))??files[0]);
+            String.Equals(TabKey(d),lines[0],StringComparison.OrdinalIgnoreCase))??files[0]);
         return true;
     }
     void OpenFiles(string[] paths) {
