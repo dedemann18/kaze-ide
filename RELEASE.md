@@ -17,3 +17,5 @@ Run ./work/speed.ps1 gust for an initial run and the median of 15 warmed runs pe
 ## Repository layout
 
 This IDE snapshot includes the matching language runtime under work/native so offline builds and exported applications work without a network dependency. Keep the shared compiler and runtime in sync with kaze-language when changing the language. The separate kaze-core tree contains the reduced compiler and runtime. All three builds share the same source syntax.
+
+The interactive test work/GustTest.cs checks saved undo and redo across two editor sessions and validates generated controls in the designer. Compile with the Windows .NET Framework 4.8 csc.exe and run from the repository root on an interactive desktop.
