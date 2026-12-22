@@ -3,7 +3,7 @@ Push-Location "$PSScriptRoot\..\.."
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $title=(Get-Content README.md -First 1).Substring(2)
-    $name=$title.Replace(' ','-')
+    $name=($title -replace ' - ','-').Replace(' ','-')
     $dir=New-Item -ItemType Directory -Path "work/examples-$(New-Guid)"
     $lines=@("# $title examples","","Open any .kaze file in Kaze and press F5. Save changes with Ctrl+S. Try one challenge at a time.","","Postcard, rainfall and books create files here. Notes saves when you click Save.")
     $last=""

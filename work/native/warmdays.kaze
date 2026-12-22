@@ -1,0 +1,9 @@
+>> How do I count matches?
+set days [18, 22, 20, 25]
+set warm 0
+for each day in days {
+    if day >= 20 {
+        increase warm by 1
+    }
+}
+print warm " warm days" endl

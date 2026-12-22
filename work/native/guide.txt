@@ -22,6 +22,247 @@ Ctrl+Shift+F       Format indentation
 Ctrl+M             Fold or unfold a block
 Ctrl+,             Theme, font size and autosave
 
+REOPEN YOUR FILES
+
+Save your tabs as .kaze or .kz files with Ctrl+S.
+Close Kaze with the tabs open. The next launch
+restores their order and the selected file without
+running it. Press F5 when you are ready.
+
+Double-click a file to select it on launch.
+Ctrl+W removes a tab from the next session.
+Missing files are skipped. With multiple windows,
+the last window you close sets the next session.
+
+LEARN BY DOING
+
+Open Examples and search for Movie tickets.
+Press Enter, then F5. Predict the result before you
+run each change. Press F1 and search the example
+title for a hint and the answer.
+
+1. Movie tickets
+2. Name badge
+3. Open the door
+4. Bus departures
+5. Save for a bike
+6. Pass the result
+7. Pack a bag
+8. Count warm days
+9. Make labels
+10. Find a book
+11. Two names for one score
+12. Test a rectangle
+
+MOVIE TICKETS
+
+What does a variable remember?
+
+set tickets 3
+set price 4
+set total tickets * price
+print "Total = " total endl
+
+Kaze reads from the top. The third line uses the
+two values above it. Changing tickets after that
+line leaves total at 12.
+
+Try it: Change tickets to 5.
+Look for 20.
+
+NAME BADGE
+
+How do I ask a question?
+
+input name "Your name? "
+print "Welcome, " name "!" endl
+
+F5 starts the program. Type Sam in the console
+and press Enter. The quotes hold the words that
+stay the same. The name between them changes.
+
+Try it: Type Sam, then try your own name.
+Look for your name in place of Sam.
+
+OPEN THE DOOR
+
+Which path runs?
+
+set keys 2
+if keys >= 2 {
+    print "Open" endl
+} else {
+    print "Locked" endl
+}
+
+The condition asks whether you have at least two
+keys. Only one block runs. Test 1, 2 and 3 to
+check the boundary.
+
+Try it: Try 1 key.
+Look for Locked.
+
+BUS DEPARTURES
+
+How does step work?
+
+hour from 6 10 step 2 {
+    print hour ":00" endl
+}
+
+The bus leaves at 6, 8 and 10. The loop includes
+the last hour if a step lands on it. Try ending
+at 9 instead.
+
+Try it: Change step 2 to step 1.
+Look for five departures.
+
+SAVE FOR A BIKE
+
+When does a loop stop?
+
+set saved 0
+set weeks 0
+while saved < 60 {
+    increase saved by 15
+    increase weeks by 1
+}
+print weeks " weeks" endl
+
+Check the balance before each pass. It goes from
+0 to 15, 30, 45 and 60. Keep the deposit positive
+so the loop finishes. Esc stops a running
+program.
+
+Try it: Save 10 per week.
+Look for 6 weeks.
+
+PASS THE RESULT
+
+How do I use a result twice?
+
+fn points(goals) {
+    return goals * 3
+}
+set score points(4)
+print "Double = " score * 2 endl
+
+return sends 12 back to the line that called
+points. The caller saves 12 in score and doubles
+it. print alone would only show the number.
+
+Try it: Call points(5).
+Look for 30.
+
+PACK A BAG
+
+Where is the first item?
+
++ lists
+set bag ["map", "water"]
+push(bag, "hat")
+print "First = " bag[0] endl
+
+A list keeps items in order. Count positions from
+zero. The new item goes at the end, so the three
+positions are 0, 1 and 2.
+
+Try it: Read bag[2] instead.
+Look for hat.
+
+COUNT WARM DAYS
+
+How do I count matches?
+
+set days [18, 22, 20, 25]
+set warm 0
+for each day in days {
+    if day >= 20 {
+        increase warm by 1
+    }
+}
+print warm " warm days" endl
+
+Only matching days add one to warm. The day at
+exactly 20 is the one that changes the answer.
+Try printing day inside the if block.
+
+Try it: Use > instead of >=.
+Look for 2 warm days.
+
+MAKE LABELS
+
+How do I split text?
+
++ strings
+set line "tea,toast,juice"
+for each food in splitOnAny(line, ",") {
+    print uppercase(food) endl
+}
+
+The comma marks where each word ends. The loop
+visits tea, toast and juice in order. uppercase
+creates a new string. The original line stays
+unchanged.
+
+Try it: Add ,fruit inside the quotes.
+Look for FRUIT on a fourth line.
+
+FIND A BOOK
+
+Can I look up a value by name?
+
++ maps
+set shelf map()
+put(shelf, "Moon", 42)
+put(shelf, "River", 81)
+print shelf["Moon"] " pages" endl
+
+A map pairs a key with a value. Here the title is
+the key and the page count is the value. Keep the
+spelling and capital letters the same.
+
+Try it: Look up River.
+Look for 81 pages.
+
+TWO NAMES FOR ONE SCORE
+
+What does a pointer change?
+
+set score 7
+set copy score
+set link &score
+set *link 9
+print "Score = " score endl
+print "Copy = " copy endl
+
+copy holds the original number. The & points link
+at score. The * follows that link, so writing
+through it updates score. Compare the two printed
+values.
+
+Try it: Write 25 through link.
+Look for Score = 25 and Copy = 7.
+
+TEST A RECTANGLE
+
+How do I catch a mistake?
+
+fn area(w, h) {
+    return w * h
+}
+assert area(3, 4) is 12, "Check the area."
+assert area(2, 5) is 10, "Check the second rectangle."
+print "Both tests passed" endl
+
+An assertion checks a result you already know. If
+it fails, click the console error to find the
+test. Restore the multiplication and run both
+checks again.
+
+Try it: Replace * with + and run again.
+Look for the message "Check the area."
+
 TEMPEST TOOLS
 
 F2 renames matching identifiers in open files.
@@ -59,10 +300,10 @@ suggests a change. Press Enter to open, then F5.
 
 RELEASE NAMES
 
-Kaze uses major.minor.patch and a short name.
-Major marks breaking changes, minor adds compatible
-features, and patch fixes bugs.
-The name stays the same for patch updates.
+Kaze {release}
+Small fixes raise the last number. Important features
+and serious fixes raise the middle number and reset
+the last to zero. A new major version gets a new name.
 
 TRY SOMETHING NEW
 

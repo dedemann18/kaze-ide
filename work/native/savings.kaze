@@ -1,0 +1,8 @@
+>> When does a loop stop?
+set saved 0
+set weeks 0
+while saved < 60 {
+    increase saved by 15
+    increase weeks by 1
+}
+print weeks " weeks" endl

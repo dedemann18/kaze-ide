@@ -1,0 +1,6 @@
+>> How do I split text?
++ strings
+set line "tea,toast,juice"
+for each food in splitOnAny(line, ",") {
+    print uppercase(food) endl
+}

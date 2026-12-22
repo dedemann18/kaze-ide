@@ -1,0 +1,7 @@
+>> How do I catch a mistake?
+fn area(w, h) {
+    return w * h
+}
+assert area(3, 4) is 12, "Check the area."
+assert area(2, 5) is 10, "Check the second rectangle."
+print "Both tests passed" endl

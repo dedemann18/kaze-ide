@@ -1,0 +1,7 @@
+>> Which path runs?
+set keys 2
+if keys >= 2 {
+    print "Open" endl
+} else {
+    print "Locked" endl
+}

@@ -12,6 +12,21 @@ const input = {greeting:"Mira",double:"4",table:"5",temperature:"20",guess:"4\n6
 const want = {double:"you get 16.",table:"5 x 10 = 50",staircase:"######",temperature:"68.0 F",
     quiz:"3 out of 3",adventure:"harmony",palindrome:"same both ways",words:"rain appears 2",
     leaderboard:"Winner: Theo!",postcard:"Greetings from",rainfall:"26 mm",books:"A Day on Mars has 74 pages."};
+input.badge="Sam";
+Object.assign(want,{
+  "tickets": "Total = 12",
+  "badge": "Welcome, Sam!",
+  "door": "Open",
+  "evening": "10:00",
+  "savings": "4 weeks",
+  "relay": "Double = 24",
+  "packing": "First = map",
+  "warmdays": "3 warm days",
+  "labels": "JUICE",
+  "shelf": "42 pages",
+  "alias": "Copy = 7",
+  "checkarea": "Both tests passed"
+});
 function run(name, answer="", expected=""){
     const file=path.join(folder,name+".kaze");
     fs.copyFileSync("work/native/"+name+".kaze",file);

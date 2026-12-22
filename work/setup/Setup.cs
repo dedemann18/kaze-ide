@@ -91,6 +91,7 @@ class Setup {
         if(File.Exists(location)&&File.ReadAllText(location)==root)File.Delete(location);
         if(settings){
             File.Delete(Path.Combine(dataFolder,"editor.txt"));
+            File.Delete(Path.Combine(dataFolder,"tabs.txt"));
             File.Delete(Path.Combine(dataFolder,"updates.txt"));
             string cache=Path.Combine(dataFolder,"Builds");
             if(Directory.Exists(cache) && (File.GetAttributes(cache)&FileAttributes.ReparsePoint)==0)

@@ -1,0 +1,5 @@
+>> What does a variable remember?
+set tickets 3
+set price 4
+set total tickets * price
+print "Total = " total endl

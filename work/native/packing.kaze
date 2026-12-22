@@ -1,0 +1,5 @@
+>> Where is the first item?
++ lists
+set bag ["map", "water"]
+push(bag, "hat")
+print "First = " bag[0] endl

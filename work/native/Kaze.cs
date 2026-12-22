@@ -126,6 +126,7 @@ sealed partial class KazeWindow : Form {
             if(!endingSession){m.Result=IntPtr.Zero;return;}
             if(stop!=null)stop.Cancel();
             SaveDrafts(false);
+            SaveTabs();
         }
         base.WndProc(ref m);
     }
@@ -141,7 +142,19 @@ sealed partial class KazeWindow : Form {
     readonly FlowLayoutPanel tabs=new FlowLayoutPanel();
     readonly Gutter gutter=new Gutter();
     readonly LiveSplit workspace=new LiveSplit();
-    readonly RichTextBox output=new RichTextBox();
+    // Keep the display quiet even when RichEdit recreates its window.
+    // The rolling window and on-disk history below manage the output size.
+    sealed class OutputBox : RichTextBox {
+        const int EM_SETEDITSTYLE=0x400+204, SES_ALLOWBEEPS=0x100;
+        [DllImport("user32.dll")]
+        static extern IntPtr SendMessage(IntPtr hwnd,int message,IntPtr wp,IntPtr lp);
+        public OutputBox() { MaxLength=int.MaxValue; }
+        protected override void OnHandleCreated(EventArgs e) {
+            base.OnHandleCreated(e);
+            SendMessage(Handle,EM_SETEDITSTYLE,IntPtr.Zero,(IntPtr)SES_ALLOWBEEPS);
+        }
+    }
+    readonly RichTextBox output=new OutputBox();
     readonly TextBox input=new TextBox();
     readonly Label state=new Label(),place=new Label();
     readonly ActionButton run,copy,dock,zoomLabel;
@@ -155,7 +168,9 @@ sealed partial class KazeWindow : Form {
     string errorSource;
 
     readonly ToolTip tips=new ToolTip();
-    public KazeWindow(string[] args) {
+    public KazeWindow(string[] args) : this(args,null) {}
+    internal KazeWindow(string[] args,string sessionFolder) {
+        if(sessionFolder!=null)storage=sessionFolder;
         SuspendLayout();
         Font=Look.Mono(10);
         BackColor=Look.Edge; ForeColor=Look.Light;
@@ -293,9 +308,14 @@ sealed partial class KazeWindow : Form {
         FooterButton(Glyph.Console,"Console",ToggleConsole,"Toggle console  ·  Ctrl+`",Px(100),DockStyle.Left);
         statusBar.Paint+=(s,e)=>{ using(var pen=new Pen(Look.Edge)) e.Graphics.DrawLine(pen,0,0,statusBar.Width,0); };
         Controls.Add(workspace); Controls.Add(statusBar); Controls.Add(tools);
+        bool hadSession=RestoreTabs();
         if (args.Length>0) OpenFiles(args);
-        if (active==null) Example("primes.kaze");
-        FormClosed+=delegate { CloseHistory(); };
+        bool firstLaunch=!hadSession && args.Length==0;
+        if (active==null) {
+            if(firstLaunch) Example("primes.kaze");
+            else NewFile();
+        }
+        FormClosed+=delegate { if(!endingSession)SaveTabs(); CloseHistory(); };
         FormClosing+=(s,e)=> {
             if(endingSession)return;
             foreach (var f in files) if (!CanClose(f)) { e.Cancel=true; return; }
@@ -316,7 +336,10 @@ sealed partial class KazeWindow : Form {
                 reveal.Start();
             }
             SetupStudio();active.Editor.Focus(); active.Editor.Highlight();
-            if (args.Length==0) BeginInvoke(new Action(Run));
+            if(firstLaunch) {
+                var demo=active;
+                BeginInvoke(new Action(()=>{if(active==demo && !demo.Dirty && demo.Path==null)Run();}));
+            }
         };
         ResumeLayout(true);
     }
@@ -419,13 +442,13 @@ sealed partial class KazeWindow : Form {
         while (files.Any(f=>f.Name=="untitled"+n+".kaze")) n++;
         Add("untitled"+n+".kaze","",null);
     }
-    void Add(string name,string code,string path) {
+    void Add(string name,string code,string path,bool select=true) {
         var doc=new Document(name,code,path,size);
         files.Add(doc);LoadHistory(doc);
         doc.Editor.MouseClick+=(o,e)=>{if(e.Button==MouseButtons.Left && ModifierKeys==Keys.Control){doc.Editor.Select(doc.Editor.GetCharIndexFromPosition(e.Location),0);Definition();}};
         doc.Editor.Changed=()=>{ if (doc==active) { UpdateTitle(); Position();lint.Stop();lint.Start(); } else RefreshShutdownReason(); };
         doc.Editor.Moved=()=>{ if(doc==active) Position(); };
-        SelectDoc(doc);
+        if(select)SelectDoc(doc);
     }
     void Example(string name) {
         var item=files.FirstOrDefault(f=>f.Name==name && f.Path==null && !f.Dirty);
@@ -593,6 +616,46 @@ sealed partial class KazeWindow : Form {
             if (dlg.ShowDialog(this)==DialogResult.OK) OpenFiles(dlg.FileNames);
         }
     }
+    static bool IsProgram(string path) {
+        return path!=null && (path.EndsWith(".kaze",StringComparison.OrdinalIgnoreCase)
+            || path.EndsWith(".kz",StringComparison.OrdinalIgnoreCase));
+    }
+    // The first line is the selected path. The rest are the tabs in display order.
+    // Store paths only. Unsaved text belongs to the separate draft recovery system.
+    void SaveTabs() {
+        string temp=null;
+        try {
+            Directory.CreateDirectory(storage);
+            string path=Path.Combine(storage,"tabs.txt");
+            temp=Path.Combine(storage,Path.GetRandomFileName());
+            var tabs=files.Where(d=>IsProgram(d.Path)).Select(d=>d.Path);
+            File.WriteAllLines(temp,new[]{active==null ? "" : active.Path ?? ""}.Concat(tabs));
+            if(File.Exists(path))File.Replace(temp,path,null);
+            else File.Move(temp,path);
+        } catch(IOException){} catch(UnauthorizedAccessException){}
+        finally {
+            if(temp!=null)try{File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}
+        }
+    }
+    bool RestoreTabs() {
+        string path=Path.Combine(storage,"tabs.txt");
+        if(!File.Exists(path))return false;
+        string[] lines;
+        try { lines=File.ReadAllLines(path); }
+        catch(IOException){return true;}catch(UnauthorizedAccessException){return true;}
+        var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach(string file in lines.Skip(1)){
+            if(!IsProgram(file)||!seen.Add(file)||!File.Exists(file))continue;
+            string source;
+            try { source=File.ReadAllText(file,new UTF8Encoding(false,true)); }
+            catch(IOException){continue;}catch(UnauthorizedAccessException){continue;}
+            catch(ArgumentException){continue;}
+            Add(Path.GetFileName(file),source,file,false);
+        }
+        if(files.Count>0)SelectDoc(files.FirstOrDefault(d=>
+            String.Equals(d.Path,lines[0],StringComparison.OrdinalIgnoreCase))??files[0]);
+        return true;
+    }
     void OpenFiles(string[] paths) {
         foreach (string arg in paths) try {
             string path=Path.GetFullPath(arg);
@@ -695,8 +758,15 @@ sealed partial class KazeWindow : Form {
         if (history!=null && output.TextLength+text.Length>WindowChars) {
             int keep=Math.Max(0,WindowChars/2-text.Length);
             int remove=Math.Max(0,output.TextLength-keep);
-            output.Select(0,remove);
-            output.SelectedText="";
+            // RichEdit rejects clearing a selection while read-only. This
+            // happens synchronously on the UI thread, between input events.
+            if(remove>0) {
+                output.ReadOnly=false;
+                try {
+                    output.Select(0,remove);
+                    output.SelectedText="";
+                } finally { output.ReadOnly=true; }
+            }
             errorStart=Math.Max(0,errorStart-remove);
             if(text.Length>WindowChars) text=text.Substring(text.Length-WindowChars);
         }

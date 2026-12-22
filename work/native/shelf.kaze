@@ -1,0 +1,6 @@
+>> Can I look up a value by name?
++ maps
+set shelf map()
+put(shelf, "Moon", 42)
+put(shelf, "River", 81)
+print shelf["Moon"] " pages" endl

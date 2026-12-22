@@ -4,6 +4,18 @@ double|Start here|Double it twice|Call doubleIt once more to multiply by eight.
 countdown|Start here|Count down|Start at ten and change the final message.
 table|Start here|Times table|Extend the table to twelve rows.
 staircase|Start here|Draw a staircase|Change the block to a star and build ten steps.
+tickets|Lessons|Movie tickets|Change tickets to 5. Press F1 and search for Movie tickets.
+badge|Lessons|Name badge|Type Sam, then try your own name. Press F1 and search for Name badge.
+door|Lessons|Open the door|Try 1 key. Press F1 and search for Open the door.
+evening|Lessons|Bus departures|Change step 2 to step 1. Press F1 and search for Bus departures.
+savings|Lessons|Save for a bike|Save 10 per week. Press F1 and search for Save for a bike.
+relay|Lessons|Pass the result|Call points(5). Press F1 and search for Pass the result.
+packing|Lessons|Pack a bag|Read bag[2] instead. Press F1 and search for Pack a bag.
+warmdays|Lessons|Count warm days|Use > instead of >=. Press F1 and search for Count warm days.
+labels|Lessons|Make labels|Add ,fruit inside the quotes. Press F1 and search for Make labels.
+shelf|Lessons|Find a book|Look up River. Press F1 and search for Find a book.
+alias|Lessons|Two names for one score|Write 25 through link. Press F1 and search for Two names for one score.
+checkarea|Lessons|Test a rectangle|Replace * with + and run again. Press F1 and search for Test a rectangle.
 dice|Play|Roll two dice|Give each die eight sides.
 guess|Play|Guess the number|Try a range of 1 to 15 and four guesses.
 quiz|Play|Quick quiz|Add a fourth question and update the total.

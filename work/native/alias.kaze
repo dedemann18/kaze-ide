@@ -1,0 +1,7 @@
+>> What does a pointer change?
+set score 7
+set copy score
+set link &score
+set *link 9
+print "Score = " score endl
+print "Copy = " copy endl

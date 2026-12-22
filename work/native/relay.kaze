@@ -1,0 +1,6 @@
+>> How do I use a result twice?
+fn points(goals) {
+    return goals * 3
+}
+set score points(4)
+print "Double = " score * 2 endl

@@ -1,6 +1,6 @@
-# Kaze 1.0.0 - Tempest
+# Kaze 1.0.1 - Tempest
 
-[Downloads](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.0) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
+[Downloads](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.1) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
 
 [Română](README.ro.md)
 
@@ -16,6 +16,8 @@ Kaze is a programming language and Windows editor designed to make code easy to 
 4. For updates, run a newer installer. The same version offers repair. Setup refuses a downgrade. It works offline and never checks a server. Keep your projects outside the install folder. Setup replaces its own files, including the guides.
 
 ## What's new in Tempest
+
+**1.0.1** restores saved .kaze and .kz tabs in order without running them. The last window you close sets the next session. Double-clicking a file selects it. Close a tab with Ctrl+W to leave it out. Missing files are skipped. The console now trims long output quietly while retaining the complete log for saving.
 
 On a fresh install, **Change** picks a parent folder for a new Kaze subfolder. Run Setup again to update, repair or **Uninstall Kaze**. Removal requires confirmation. You can also clear preferences and build caches. Projects, drafts, saved history, packages and modified guides remain. A separately downloaded portable copy stays in place.
 
@@ -50,7 +52,7 @@ Open **Examples**, enter a topic and press **Enter** to open the selected progra
 | Math | Convert temperatures or mix two colors. |
 | Projects | Make a rainfall chart or store a reading list in SQLite. |
 
-There are 36 examples, including 14 new ones. Save file-based examples in a practice folder first if you want their output beside them. **Save a postcard**, **Plot a week of rain** and **Reading list** create a text file, PNG and SQLite database respectively. For the standalone examples ZIP, extract the files to a writable folder and open `README.md` for the index.
+There are 48 examples. Start with **Movie tickets** in Examples and press F1 to find **Learn by doing**, a sequence of 12 lessons. Save file-based examples in a practice folder first if you want their output beside them. **Save a postcard**, **Plot a week of rain** and **Reading list** create a text file, PNG and SQLite database respectively. For the standalone examples ZIP, extract the files to a writable folder and open `README.md` for the index.
 
 ### Release names
 

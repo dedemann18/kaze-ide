@@ -1,0 +1,4 @@
+>> How does step work?
+hour from 6 10 step 2 {
+    print hour ":00" endl
+}
