@@ -1,7 +1,9 @@
 using System; using System.Diagnostics;
 class Bench{
  static double run(int k,int n){
- if(k==0){
+ if(k==3){int t=0;for(int i=1;i<=n;i++){if(i%17<8)t+=i%97;else t-=i%13;}return t;}
+if(k>=4){string s1=System.IO.File.ReadAllText("fixture.txt");return k==4?s1.Length:s1.IndexOf("END!",StringComparison.Ordinal);}
+if(k==0){
  int c=0;
  for(int i=2;i<=n;i++){
   int d=2;

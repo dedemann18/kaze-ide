@@ -1,6 +1,8 @@
-# Kaze 1.0.1 - Tempest
+# Kaze 1.0.2 - Tempest
 
-[Downloads](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.1) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
+[Downloads](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.2) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
+
+**Updating older code?** This release removes legacy syntax. [See the migration guide](https://github.com/dedemann18/kaze-ide/blob/main/MIGRATION.md).
 
 [Română](README.ro.md)
 
@@ -16,6 +18,8 @@ Kaze is a programming language and Windows editor designed to make code easy to 
 4. For updates, run a newer installer. The same version offers repair. Setup refuses a downgrade. It works offline and never checks a server. Keep your projects outside the install folder. Setup replaces its own files, including the guides.
 
 ## What's new in Tempest
+
+**1.0.2** includes faster prime and list loops, fewer temporary allocations for text and file operations, and native export for text length, equality and direct string concatenation. See [measurements](#benchmarks) and [syntax changes](https://github.com/dedemann18/kaze-ide/blob/main/MIGRATION.md).
 
 **1.0.1** restores saved .kaze and .kz tabs in order without running them. The last window you close sets the next session. Double-clicking a file selects it. Close a tab with Ctrl+W to leave it out. Missing files are skipped. The console now trims long output quietly while retaining the complete log for saving.
 
@@ -206,7 +210,7 @@ Live checks mark the first issue in editable files up to 200,000 characters. Hov
 
 ### Libraries and distribution
 
-**Libraries** lists 46 groups including core, with 264 documented signatures. The new groups cover drawing, keys, mouse, WAV audio, images, charts, physics, matrices, threads, testing, regular expressions, JSON, HTTPS, system information, clipboard, SQLite, ZIP and terminal output. Use `+ database` for SQLite. Pass one statement and a list of values for its `?` placeholders. Network requests require HTTPS. Key and mouse input belong to your own app window.
+**Libraries** lists 46 groups including core, with 263 documented signatures. The new groups cover drawing, keys, mouse, WAV audio, images, charts, physics, matrices, threads, testing, regular expressions, JSON, HTTPS, system information, clipboard, SQLite, ZIP and terminal output. Use `+ database` for SQLite. Pass one statement and a list of values for its `?` placeholders. Network requests require HTTPS. Key and mouse input belong to your own app window.
 
 Choose **Export console app** or run `Kaze.exe --build main.kz myapp.exe` for a Windows console EXE with the full Kaze runtime. **Export Windows app** creates an app with its own window. Both include the expanded program as readable source and need .NET Framework 4.8. Copy external assets separately. No Kaze installation is required on the receiving PC.
 
@@ -215,30 +219,33 @@ Choose **Export console app** or run `Kaze.exe --build main.kz myapp.exe` for a 
 
 ## Benchmarks
 
-Kaze Language **1.0.0 - Tempest** and 11 other implementations ran the same three tasks on an AMD Ryzen 7 7800X3D running Windows x64. These are **median milliseconds**. Lower is faster.
+Windows x64, Ryzen 7 7800X3D. **Median milliseconds, lower is faster.** The last column is sampled peak working set in MiB. Both Kaze versions were measured again on the same PC. The language version identifies the runtime, not the IDE.
 
-| Language | Count primes | Sum square roots | Build and sum a list | Launch + primes |
-|---|---:|---:|---:|---:|
-| Java | 1.315 | 0.445 | 0.267 | 122.15 |
-| Rust | 1.335 | 0.447 | 0.153 | 36.74 |
-| C++ | 1.341 | 0.447 | 0.148 | 28.85 |
-| C | 1.343 | 0.446 | 0.078 | 26.10 |
-| C# | 1.344 | 0.447 | 0.190 | 51.39 |
-| JavaScript | 1.366 | 0.447 | 0.272 | 82.95 |
-| TypeScript | 1.380 | 0.447 | 0.253 | 106.72 |
-| Go | 1.610 | 0.442 | 0.110 | 36.36 |
-| **Kaze** | **2.679** | **0.363** | **0.275** | **116.87** |
-| PHP | 22.596 | 4.630 | 3.252 | 84.94 |
-| Python | 30.635 | 8.993 | 4.975 | 88.29 |
-| PowerShell | 41.178 | 259.822 | 11.456 | 424.22 |
+| Build | Primes | Roots | List | Branch | Read | Read + search | Launch + primes | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| C++ | 1.329 | 0.372 | 0.159 | 0.137 | 0.117 | 0.115 | 27.29 | 5.8 |
+| Java | 1.331 | 0.407 | 0.258 | 0.214 | 0.296 | 0.362 | 105.31 | 43.6 |
+| C | 1.334 | 0.372 | 0.074 | 0.137 | 0.126 | 0.116 | 23.13 | 5.3 |
+| Rust | 1.346 | 0.372 | 0.146 | 0.306 | 0.133 | 0.162 | 32.44 | 5.6 |
+| C# | 1.351 | 0.372 | 0.171 | 0.246 | 0.588 | 0.760 | 48.62 | 14.9 |
+| TypeScript | 1.366 | 0.370 | 0.237 | 0.289 | 0.319 | 0.293 | 96.24 | 58.0 |
+| JavaScript | 1.375 | 0.367 | 0.245 | 0.288 | 0.313 | 0.316 | 69.55 | 42.5 |
+| Go | 1.558 | 0.363 | 0.106 | 0.254 | 0.175 | 0.184 | 33.29 | 6.7 |
+| **Language 1.0.1** | **2.031** | **0.364** | **0.183** | **0.387** | **0.524** | **1.065** | **109.04** | **25.1** |
+| **Core 1.0.1** | **2.033** | **—** | **—** | **0.394** | **—** | **—** | **111.27** | **25.0** |
+| Language 1.0.0 | 2.667 | 0.366 | 0.272 | 0.488 | 0.655 | 2.748 | 107.16 | 26.3 |
+| Core 1.0.0 | 2.682 | — | — | 0.490 | — | — | 105.75 | 25.8 |
+| PHP | 22.509 | 4.399 | 3.146 | 3.821 | 0.142 | 0.134 | 75.63 | 15.9 |
+| Python | 29.077 | 8.482 | 4.831 | 6.880 | 0.285 | 0.455 | 82.97 | 13.4 |
+| PowerShell | 38.277 | 255.079 | 10.756 | 10.928 | 0.697 | 0.791 | 398.25 | 124.8 |
 
-The first three columns cover 45 timed runs per task after warmup. We counted primes through 50,000 by trial division, summed 200,000 square roots, and built and summed a list of 100,000 numbers. The final column includes starting the process, counting primes, printing the result and exiting across nine launches. Build time is excluded.
+The first six tasks use 45 measured runs each after warmup. We count primes through 50,000, sum 200,000 square roots, build and sum a list of 100,000 values, branch on remainders for 200,000 iterations, and read a 256 KiB file with and without a text search. Launch includes the process, prime calculation and exit over nine runs. Memory uses three separate prime launches. Dashes indicate libraries absent from Core.
 
-Kaze had the lowest median for square roots. Rust and C++ took about half as long as Kaze to count primes. These results depend on the workload, runtime and hardware. JavaScript and TypeScript both ran on Node.js.
+Language 1.0.1 cut median time by 24% for primes, 33% for lists and 61% for reading and searching. Core cut prime time by 24% and branching by 20%. Starting a one-line script barely changed (Language 81.47 → 81.14 ms, Core 79.78 → 78.74 ms). Launch plus primes was slower for both new CLIs. Small differences can be noise.
 
-**Native export** made the biggest difference to launch time. In a separate nine-launch test, the same prime program took 27.30 ms as a Kaze IDE native export, 110.49 ms through the Kaze CLI, 27.16 ms in C++ and 32.55 ms in Rust.
+In a separate test, the IDE 1.0.2 native prime export took 28.13 ms to launch and finish, compared with C++ at 27.08 ms, Rust at 32.42 ms and the Language CLI at 103.39 ms. Native compilation took 860 ms with an empty build cache and 134 ms with a cache hit. These are workload-specific measurements. JavaScript and TypeScript share Node.js.
 
-[Run the tests and see compiler versions](benchmarks/README.md) · [Results](benchmarks/results.csv) · [Raw timings](benchmarks/samples.json) · [Native export timings](benchmarks/native.json)
+[Reproduce the tests](benchmarks/README.md) · [CSV](benchmarks/results.csv) · [JSON](benchmarks/samples.json)
 
 ## Source and tests
 

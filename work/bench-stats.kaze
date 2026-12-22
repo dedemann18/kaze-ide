@@ -1,5 +1,5 @@
-+"sequence"
-+"stats"
++ sequence
++ stats
 set data range(1, 20000)
 set total 0
 repeat 100 {

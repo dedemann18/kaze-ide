@@ -1,5 +1,7 @@
 fn run(k:i32,n:i32)->f64{
- if k==0{let mut c=0;for i in 2..=n{
+ if k==3{let mut t=0;for i in 1..=n{if i%17<8{t+=i%97}else{t-=i%13}}return t as f64}
+ if k>=4{let s=std::fs::read_to_string("fixture.txt").unwrap();return (if k==4{s.len()}else{s.find("END!").unwrap()}) as f64}
+if k==0{let mut c=0;for i in 2..=n{
  let mut d=2;while d*d<=i && i%d!=0{d+=1} if d*d>i{c+=1}
  }return c as f64}
  let mut s=0.0;

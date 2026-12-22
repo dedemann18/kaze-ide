@@ -23,7 +23,7 @@ sealed class Suggest : Form {
     int selected,row,caret;
     readonly Timer fade=new Timer{Interval=15};
     readonly System.Diagnostics.Stopwatch clock=new System.Diagnostics.Stopwatch();
-    static readonly Regex symbols=new Regex(@"(?m)^\s*(?:input[ \t]+(?<inputs>[^\n{}]+)|(?:set\s+|for\s+)?(?<loop>\w+)\s+(?:in|from)\b|set\s+(?:ct\s+)?(?<var>[a-zA-Z_]\w*)|(?:async\s+)?(?:fn|function)\s+(?<fn>\w+)\((?<args>[^)\n]*)\))|[{}]");
+    static readonly Regex symbols=new Regex(@"(?m)^\s*(?:input[ \t]+(?<inputs>[^\n{}]+)|(?:set\s+|for\s+)?(?<loop>\w+)\s+(?:in|from)\b|set\s+(?:ct\s+)?(?<var>[a-zA-Z_]\w*)|(?:async\s+)?fn\s+(?<fn>\w+)\((?<args>[^)\n]*)\))|[{}]");
     static readonly Regex skip=new Regex(@"""(?:\\.|[^""\\\n])*""?|>>[^\n]*");
     public Suggest(CodeBox editor){
         box=editor;
@@ -65,7 +65,7 @@ sealed class Suggest : Form {
             else scopes.Peek().Add(m.Groups["var"].Value);
         }
         foreach(var list in scopes)foreach(var name in list) add(name,"local","Variable or parameter",100,prefix);
-        foreach(Match m in Regex.Matches(skip.Replace(text.Substring(0,Math.Min(text.Length,120000))," "),@"(?m)^\s*(?:fn|function)\s+(\w+)\(([^)\n]*)\)"))
+        foreach(Match m in Regex.Matches(skip.Replace(text.Substring(0,Math.Min(text.Length,120000))," "),@"(?m)^\s*fn\s+(\w+)\(([^)\n]*)\)"))
             add(m.Groups[1].Value+"()","fn",m.Value.Trim(),96,prefix);
         foreach(var word in "set input print fn async await use match case enum struct return if else while repeat increase decrease break continue try catch throw assert true false null endl from step and or not ct".Split(' '))
             add(word,"keyword",word=="input" ? "input name \"Your name? \"" : "Tab to insert",word=="input"?95:80,prefix);

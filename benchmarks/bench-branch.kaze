@@ -1,0 +1,9 @@
+set total 0
+i from 1 200000 {
+    if i mod 17 < 8 {
+        set total total + (i mod 97)
+    } else {
+        set total total - (i mod 13)
+    }
+}
+print total

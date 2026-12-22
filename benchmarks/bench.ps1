@@ -1,6 +1,8 @@
 param([int]$k,[int]$n,[int]$m)
 function Measure-Task([int]$k,[int]$n){
- if($k -eq 0){
+ if($k -eq 3){$t=0;for($i=1;$i -le $n;$i++){if($i%17 -lt 8){$t+=$i%97}else{$t-=$i%13}};return $t}
+ if($k -ge 4){$s=[IO.File]::ReadAllText("fixture.txt");if($k -eq 4){return $s.Length};return $s.IndexOf("END!",[StringComparison]::Ordinal)}
+if($k -eq 0){
  $c=0
  for($i=2;$i -le $n;$i++){
  $d=2

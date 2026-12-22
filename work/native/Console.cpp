@@ -84,6 +84,11 @@ List range(double first,double end){
 void reserve(const List& a,double n){
     if(a && n>0 && n<=1000000)a->reserve(a->size()+size_t(n));
 }
+double textLength(const std::string& s){
+    size_t count=0;
+    for(unsigned char c:s)if((c&0xc0)!=0x80)++count;
+    return double(count);
+}
 void out(const std::string& value){std::fwrite(value.data(),1,value.size(),stdout);}
 void out(bool v){std::fputs(v?"true":"false",stdout);}
 void out(double v){

@@ -1,8 +1,8 @@
-+"lists"
-+"vectors"
-+"queue"
-+"sequence"
-+"stats"
++ lists
++ vectors
++ queue
++ sequence
++ stats
 set data range(1, 9)
 set alias data
 set data[1] 22

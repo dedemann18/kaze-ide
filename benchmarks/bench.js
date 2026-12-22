@@ -1,4 +1,6 @@
 function run(k,n){
+if(k==3){let t=0;for(let i=1;i<=n;i++){if(i%17<8)t+=i%97;else t-=i%13;}return t;}
+if(k>=4){const str=require("fs").readFileSync("fixture.txt","utf8");return k===4?str.length:str.indexOf("END!");}
 if(k==0){
  let c=0;
  for(let i=2;i<=n;i++){

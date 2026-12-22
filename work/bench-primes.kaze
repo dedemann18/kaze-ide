@@ -1,5 +1,5 @@
 set count 0
-n from (2, 50000) {
+n from 2 50000 {
     set divisor 2
     while divisor*divisor <= n {
         if n mod divisor is 0 {

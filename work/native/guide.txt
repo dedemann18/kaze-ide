@@ -22,6 +22,15 @@ Ctrl+Shift+F       Format indentation
 Ctrl+M             Fold or unfold a block
 Ctrl+,             Theme, font size and autosave
 
+UPDATING OLD PROGRAMS
+
+Use fn for functions and set ct for constants.
+Write i from 1 10 without parentheses or commas.
+Read a value with input age "Age? ".
+Use + math lists for libraries. Local files still
+need quotes, for example + "helpers.kz".
+Use + time and wait(250) for a pause.
+
 REOPEN YOUR FILES
 
 Save your tabs as .kaze or .kz files with Ctrl+S.
@@ -353,7 +362,7 @@ set ct y 10
 print "Total = " x+y endl
 
 Use set to create or update a variable. ct locks its
-binding. Older files using set constant also work.
+binding. Use set ct for a name you will not reassign.
 print joins values. endl begins a new line.
 
 INPUT
@@ -478,6 +487,8 @@ put it on PATH. The IDE can also ask you to pick it.
 
 Native builds support numbers, loops, comparisons,
 numeric functions and lists, math and printing.
+You can also compare strings, print joined strings
+and use len or textLength on text.
 Use Run for dynamic values, pointer access, files,
 input and other unsupported features. Use Export
 Windows app for graphical programs.

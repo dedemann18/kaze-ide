@@ -177,7 +177,7 @@ sealed class Gutter : Control {
 sealed partial class CodeBox : RichTextBox {
     [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr hwnd,int message,IntPtr wp,IntPtr lp);
     [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr hwnd,int message,IntPtr wp,ref Point point);
-    static readonly Regex words=new Regex(@">>[^\n]*|""(?:\\.|[^""\\\n])*""?|\b(?:struct|enum|match|case|use|async|await|repeat|times|try|catch|throw|assert|increase|decrease|by|each|input|set|ct|constant|for|in|from|while|if|else|fn|function|step|return|print|break|continue|and|or|not|is|mod)\b|[A-Za-z_]\w*(?=\s*\()|\b(?:true|false|null|endl|\d+(?:\.\d+)?)\b|[+\-*/%=!<>&]+");
+    static readonly Regex words=new Regex(@">>[^\n]*|""(?:\\.|[^""\\\n])*""?|\b(?:struct|enum|match|case|use|async|await|repeat|times|try|catch|throw|assert|increase|decrease|by|each|input|set|ct|for|in|from|while|if|else|fn|step|return|print|break|continue|and|or|not|is|mod)\b|[A-Za-z_]\w*(?=\s*\()|\b(?:true|false|null|endl|\d+(?:\.\d+)?)\b|[+\-*/%=!<>&]+");
     public string Content="";
     public Action Changed, Moved;
     bool formatting,loading;
@@ -220,6 +220,7 @@ sealed partial class CodeBox : RichTextBox {
                     Now=text.Substring(start,text.Length-start-tail) });
                 redo.Clear();
             }
+            lastHighlight=null;
             Content=text;
             if(!loading && Focused && !ReadOnly && IsHandleCreated)BeginInvoke(new Action(()=>{if(!IsDisposed)ParametersHint();}));
             if (Changed!=null) Changed();
@@ -244,6 +245,7 @@ sealed partial class CodeBox : RichTextBox {
     }
     public void SetCode(string code) {
         loading=true;
+        lastHighlight=null;
         Text=code.Replace("\r\n","\n").Replace('\r','\n');
         Content=Text;
         SelectAll();
@@ -344,6 +346,8 @@ sealed partial class CodeBox : RichTextBox {
         }
         return base.ProcessCmdKey(ref msg,key);
     }
+    string lastHighlight;
+    int lastStart,lastEnd,lastColor;
     public void Highlight() {
         delay.Stop();
         if (formatting || !IsHandleCreated || Content.Length==0) return;
@@ -355,6 +359,7 @@ sealed partial class CodeBox : RichTextBox {
         start=Math.Max(0,start);
         if (end<start) end=Content.Length;
         end=Math.Min(end,Math.Min(Content.Length,start+32000));
+        if(Object.ReferenceEquals(lastHighlight,Content) && start==lastStart && end==lastEnd && lastColor==Look.Light.ToArgb())return;
         string part=Content.Substring(start,end-start);
         formatting=true;
         SendMessage(Handle,11,IntPtr.Zero,IntPtr.Zero);
@@ -370,6 +375,7 @@ sealed partial class CodeBox : RichTextBox {
                 else if (m.Index+m.Length<part.Length && part[m.Index+m.Length]=='(') ink=Color.FromArgb(120,188,255);
                 Select(start+m.Index,m.Length); SelectionColor=ink;
             }
+            lastHighlight=Content;lastStart=start;lastEnd=end;lastColor=Look.Light.ToArgb();
             Select(caret,length);
             SendMessage(Handle,0x04DE,IntPtr.Zero,ref scroll);
             ClearUndo();

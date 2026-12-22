@@ -760,7 +760,8 @@ sealed partial class KazeWindow : Form {
             int remove=Math.Max(0,output.TextLength-keep);
             // RichEdit rejects clearing a selection while read-only. This
             // happens synchronously on the UI thread, between input events.
-            if(remove>0) {
+            if(remove==output.TextLength)output.Clear();
+            else if(remove>0) {
                 output.ReadOnly=false;
                 try {
                     output.Select(0,remove);

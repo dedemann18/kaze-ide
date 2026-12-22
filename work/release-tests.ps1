@@ -39,6 +39,15 @@ print "Total {value}" endl
     $actual=& $binary | Out-String
     if($actual.Trim() -cne $expected -or $LASTEXITCODE){throw "Export mismatch on $file"}
  }
+ @'
++ files strings
+set content "oak🌱"
+writeFile("sample.txt",content)
+assert readFile("sample.txt") is content
+assert readLines("sample.txt")[0] is content
+assert findText(content,"🌱") is 3
+'@|Set-Content "$dir/lines.kz"
+ Invoke-KazeTest @("--run","$dir/lines.kz")
  $help=Get-Content work/native/help.txt
  $documented=@{}
  foreach($line in $help){$pair=$line.Split('|');if($pair[1]){$documented[$pair[0]]=1}}

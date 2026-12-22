@@ -33,7 +33,7 @@ sealed partial class CodeBox {
         if(Content.Length>200000)return "";
         if(!Object.ReferenceEquals(Content,describedSource)){
             describedSource=Content;localHints.Clear();
-            foreach(Match m in Regex.Matches(Content,@"(?m)^[ \t]*(?:async[ \t]+)?(?:fn|function)[ \t]+(\w+)[ \t]*\([^\n)]*\)"))
+            foreach(Match m in Regex.Matches(Content,@"(?m)^[ \t]*(?:async[ \t]+)?fn[ \t]+(\w+)[ \t]*\([^\n)]*\)"))
                 localHints[m.Groups[1].Value]=m.Value.Trim();
         }
         return localHints.TryGetValue(name,out info)?info:"";

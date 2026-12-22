@@ -1,6 +1,6 @@
-+"sequence"
-+"vectors"
-+"stats"
++ sequence
++ vectors
++ stats
 set a range(1,10000)
 set b range(10000,1)
 set answer 0

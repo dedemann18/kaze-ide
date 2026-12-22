@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"math"
 	"os"
@@ -10,6 +11,27 @@ import (
 )
 
 func run(k, n int) float64 {
+	if k == 3 {
+		t := 0
+		for i := 1; i <= n; i++ {
+			if i%17 < 8 {
+				t += i % 97
+			} else {
+				t -= i % 13
+			}
+		}
+		return float64(t)
+	}
+	if k >= 4 {
+		b, err := os.ReadFile("fixture.txt")
+		if err != nil {
+			panic(err)
+		}
+		if k == 4 {
+			return float64(len(b))
+		}
+		return float64(bytes.Index(b, []byte("END!")))
+	}
 	if k == 0 {
 		c := 0
 		for i := 2; i <= n; i++ {

@@ -1,5 +1,5 @@
-+"sequence"
-+"math"
++ sequence
++ math
 fn triple(x) {
     return x*3
 }

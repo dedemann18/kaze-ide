@@ -159,7 +159,7 @@ sealed partial class KazeWindow {
         });
         add("Reset export icon","",()=>customIcon=null);
         Action<string,string> snippet=(name,code)=>add("Insert "+name,"",()=>{active.Editor.SelectedText=code;active.Editor.Focus();});
-        snippet("function","fn twice(n) {\n    return n * 2\n}\n");
+        snippet("fn","fn twice(n) {\n    return n * 2\n}\n");
         snippet("loop","i from 1 10 {\n    print i endl\n}\n");
         snippet("condition","if true {\n    print \"Hello\" endl\n}\n");
         snippet("request (needs + requests)","set reply get(\"https://example.com/\")\nprint reply.status endl\n");

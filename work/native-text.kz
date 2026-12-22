@@ -1,0 +1,5 @@
++ strings
+set s "Hi🌱"
+print len(s) endl textLength(s) endl
+print s + "!" endl
+if s is "Hi🌱" { print "same" endl }

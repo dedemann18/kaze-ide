@@ -1,0 +1,3 @@
++ strings files
+set textData readFile("fixture.txt")
+print findText(textData, "END!")

@@ -1,5 +1,5 @@
-+"math"
-+"lists"
++ math
++ lists
 set a [1,2,3]
 i from 4 9 {
     push(a,i)

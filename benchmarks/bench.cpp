@@ -1,9 +1,17 @@
+#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include <windows.h>
 #include <vector>
 __attribute__((noinline)) double run(int k,int n){
+if(k==3){int t=0;for(int i=1;i<=n;i++){if(i%17<8)t+=i%97;else t-=i%13;}return t;}
+if(k>=4){
+ FILE* fp=fopen("fixture.txt","rb");if(!fp)abort();
+ char* buf=(char*)malloc(n+1);size_t got=fread(buf,1,n,fp);fclose(fp);
+ buf[got]=0;double val=k==4?strlen(buf):(size_t)(strstr(buf,"END!")-buf);
+ free(buf);return val;
+}
 if(k==0){
  int c=0;
  for(int i=2;i<=n;i++){

@@ -1,6 +1,8 @@
-# Kaze 1.0.1 - Tempest
+# Kaze 1.0.2 - Tempest
 
-[Descărcări](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.1) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
+[Descărcări](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.2) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
+
+**Ai programe mai vechi?** Această versiune elimină sintaxa veche. [Vezi ghidul de migrare](https://github.com/dedemann18/kaze-ide/blob/main/MIGRATION.md).
 
 [English](README.md)
 
@@ -16,6 +18,8 @@ Kaze este un limbaj de programare cu un editor pentru Windows, conceput pentru a
 4. Pentru actualizare, rulează un instalator mai nou. Aceeași versiune oferă repararea instalării. Instalatorul refuză revenirea la o versiune mai veche. Funcționează fără internet și nu caută actualizări pe server. Ține proiectele în alt folder. Instalatorul înlocuiește fișierele proprii, inclusiv ghidurile.
 
 ## Noutăți în Tempest
+
+**1.0.2** accelerează buclele pentru numere prime și liste, reduce alocările temporare pentru text și fișiere și permite exportul nativ pentru lungimea, egalitatea și concatenarea directă a șirurilor. Vezi [testele](#teste-de-performanță).
 
 **1.0.1** redeschide în ordine fișierele .kaze și .kz salvate, fără să le ruleze. Ultima fereastră închisă stabilește sesiunea următoare. Un dublu clic pe un fișier îl selectează. Închide o filă cu Ctrl+W ca să o excluzi. Fișierele lipsă sunt omise. Consola afișează ultimele mesaje fără semnale sonore și păstrează întregul jurnal pentru salvare.
 
@@ -198,7 +202,7 @@ Verificarea automată marchează prima problemă în fișierele editabile de pâ
 
 ### Biblioteci și distribuție
 
-**Libraries** cuprinde 46 de grupuri, inclusiv funcțiile de bază, cu 264 de semnături documentate. Grupurile noi acoperă desenul, tastatura, mouse-ul, sunetul WAV, imaginile, graficele, fizica, matricele, firele de execuție, testarea, expresiile regulate, JSON, HTTPS, sistemul, clipboardul, SQLite, ZIP și terminalul. Pentru SQLite folosește `+ database`. Trimite câte o instrucțiune SQL și o listă de valori pentru marcajele `?`. Rețeaua folosește HTTPS. Tastatura și mouse-ul funcționează în fereastra aplicației tale.
+**Libraries** cuprinde 46 de grupuri, inclusiv funcțiile de bază, cu 263 de semnături documentate. Grupurile noi acoperă desenul, tastatura, mouse-ul, sunetul WAV, imaginile, graficele, fizica, matricele, firele de execuție, testarea, expresiile regulate, JSON, HTTPS, sistemul, clipboardul, SQLite, ZIP și terminalul. Pentru SQLite folosește `+ database`. Trimite câte o instrucțiune SQL și o listă de valori pentru marcajele `?`. Rețeaua folosește HTTPS. Tastatura și mouse-ul funcționează în fereastra aplicației tale.
 
 Alege **Export console app** sau rulează `Kaze.exe --build main.kz myapp.exe` pentru un EXE de consolă cu toate funcțiile limbajului. **Export Windows app** creează o aplicație cu fereastră proprie. Ambele includ codul sursă lizibil, cu importurile integrate, și necesită .NET Framework 4.8. Copiază separat fișierele externe. Destinatarul poate rula aplicația fără să instaleze Kaze.
 
@@ -207,30 +211,33 @@ Alege **Export console app** sau rulează `Kaze.exe --build main.kz myapp.exe` p
 
 ## Teste de performanță
 
-Am testat Kaze Language **1.0.0 - Tempest** și alte 11 implementări pe un AMD Ryzen 7 7800X3D cu Windows x64. Tabelul arată **timpul median în milisecunde**. Valorile mai mici indică o execuție mai rapidă.
+Windows x64, Ryzen 7 7800X3D. **Timp median în milisecunde. Valorile mai mici sunt mai bune.** Ultima coloană arată memoria rezidentă maximă observată în MiB. Am retestat ambele versiuni pe același calculator. Numerele versiunilor din tabel se referă la limbaj.
 
-| Limbaj | Numărare numere prime | Suma radicalilor | Crearea și însumarea unei liste | Pornire + numărare |
-|---|---:|---:|---:|---:|
-| Java | 1,315 | 0,445 | 0,267 | 122,15 |
-| Rust | 1,335 | 0,447 | 0,153 | 36,74 |
-| C++ | 1,341 | 0,447 | 0,148 | 28,85 |
-| C | 1,343 | 0,446 | 0,078 | 26,10 |
-| C# | 1,344 | 0,447 | 0,190 | 51,39 |
-| JavaScript | 1,366 | 0,447 | 0,272 | 82,95 |
-| TypeScript | 1,380 | 0,447 | 0,253 | 106,72 |
-| Go | 1,610 | 0,442 | 0,110 | 36,36 |
-| **Kaze** | **2,679** | **0,363** | **0,275** | **116,87** |
-| PHP | 22,596 | 4,630 | 3,252 | 84,94 |
-| Python | 30,635 | 8,993 | 4,975 | 88,29 |
-| PowerShell | 41,178 | 259,822 | 11,456 | 424,22 |
+| Versiune | Prime | Radicali | Listă | Ramuri | Citire | Citire + căutare | Pornire + prime | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| C++ | 1,329 | 0,372 | 0,159 | 0,137 | 0,117 | 0,115 | 27,29 | 5,8 |
+| Java | 1,331 | 0,407 | 0,258 | 0,214 | 0,296 | 0,362 | 105,31 | 43,6 |
+| C | 1,334 | 0,372 | 0,074 | 0,137 | 0,126 | 0,116 | 23,13 | 5,3 |
+| Rust | 1,346 | 0,372 | 0,146 | 0,306 | 0,133 | 0,162 | 32,44 | 5,6 |
+| C# | 1,351 | 0,372 | 0,171 | 0,246 | 0,588 | 0,760 | 48,62 | 14,9 |
+| TypeScript | 1,366 | 0,370 | 0,237 | 0,289 | 0,319 | 0,293 | 96,24 | 58,0 |
+| JavaScript | 1,375 | 0,367 | 0,245 | 0,288 | 0,313 | 0,316 | 69,55 | 42,5 |
+| Go | 1,558 | 0,363 | 0,106 | 0,254 | 0,175 | 0,184 | 33,29 | 6,7 |
+| **Language 1.0.1** | **2,031** | **0,364** | **0,183** | **0,387** | **0,524** | **1,065** | **109,04** | **25,1** |
+| **Core 1.0.1** | **2,033** | **—** | **—** | **0,394** | **—** | **—** | **111,27** | **25,0** |
+| Language 1.0.0 | 2,667 | 0,366 | 0,272 | 0,488 | 0,655 | 2,748 | 107,16 | 26,3 |
+| Core 1.0.0 | 2,682 | — | — | 0,490 | — | — | 105,75 | 25,8 |
+| PHP | 22,509 | 4,399 | 3,146 | 3,821 | 0,142 | 0,134 | 75,63 | 15,9 |
+| Python | 29,077 | 8,482 | 4,831 | 6,880 | 0,285 | 0,455 | 82,97 | 13,4 |
+| PowerShell | 38,277 | 255,079 | 10,756 | 10,928 | 0,697 | 0,791 | 398,25 | 124,8 |
 
-Primele trei coloane includ câte 45 de execuții cronometrate după încălzire. Am numărat numerele prime până la 50.000 prin împărțiri succesive, am însumat 200.000 de rădăcini pătrate și am creat o listă de 100.000 de numere, apoi i-am însumat elementele. Ultima coloană include pornirea procesului, numărarea numerelor prime, afișarea rezultatului și închiderea procesului, pe baza a nouă lansări. Am exclus timpul de compilare a executabilelor.
+Am măsurat 45 de execuții după încălzire pentru fiecare dintre primele șase teste. Am numărat numerele prime până la 50.000, am însumat 200.000 de radicali, am creat și însumat o listă de 100.000 de numere, am testat ramuri cu resturi de împărțire în 200.000 de iterații și am citit un fișier de 256 KiB cu și fără căutare de text. Am măsurat separat nouă porniri cu calculul numerelor prime și trei porniri pentru memorie. Liniuțele indică biblioteci indisponibile în Core.
 
-Kaze a avut cel mai mic timp median la suma radicalilor. Rust și C++ au numărat numerele prime în aproximativ jumătate din timpul necesar în Kaze. Rezultatele depind de program, mediul de execuție și calculator. JavaScript și TypeScript au rulat ambele pe Node.js.
+În Language 1.0.1 timpul a scăzut cu 24% pentru numere prime, 33% pentru liste și 61% pentru citire cu căutare. În Core, scăderea a fost de 24% la numere prime și 20% la ramuri. Pornirea unui program de o linie s-a schimbat puțin (Language 81,47 → 81,14 ms, Core 79,78 → 78,74 ms). Pornirea cu calculul numerelor prime a durat mai mult pentru ambele versiuni noi.
 
-**Exportul nativ** a redus timpul de pornire. Într-un test separat cu nouă lansări, același program de numărare a numerelor prime a durat 27,30 ms ca executabil nativ exportat din Kaze IDE, 110,49 ms prin Kaze CLI, 27,16 ms în C++ și 32,55 ms în Rust.
+În testul separat cu export nativ din IDE 1.0.2, programul a pornit și a terminat în 28,13 ms, față de 27,08 ms în C++, 32,42 ms în Rust și 103,39 ms în Kaze Language. Compilarea a durat 860 ms cu memoria cache goală și 134 ms la reutilizare. Rezultatele depind de program și de calculator. JavaScript și TypeScript folosesc Node.js.
 
-[Instrucțiuni și versiuni de compilatoare](benchmarks/README.md) · [Rezultate](benchmarks/results.csv) · [Măsurători brute](benchmarks/samples.json) · [Export nativ](benchmarks/native.json)
+[Teste și metodologie](benchmarks/README.md) · [CSV](benchmarks/results.csv) · [JSON](benchmarks/samples.json)
 
 ## Cod sursă și teste
 

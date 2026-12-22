@@ -118,8 +118,15 @@ sealed class Native {
             }
             if(call.Method.DeclaringType==typeof(Values) && name=="Reserve")
                 return "reserve("+Expr(call.Object)+","+Number(a[0])+")";
+            if(call.Method.DeclaringType==typeof(object) && name=="Equals" && a.Count==2 &&
+                Unbox(a[0]).Type==Unbox(a[1]).Type && (Unbox(a[0]).Type==typeof(string)||Unbox(a[0]).Type==typeof(bool)))
+                return "([&](){auto left="+Expr(a[0])+";auto right="+Expr(a[1])+";return left==right;}())";
             if(call.Method.DeclaringType!=typeof(Runtime))throw Unsupported(name);
             switch(name){
+                case "Add":
+                    if(Unbox(a[0]).Type==typeof(string) && Unbox(a[1]).Type==typeof(string))
+                        return "([&](){auto left="+Expr(a[0])+";left+="+Expr(a[1])+";return left;}())";
+                    throw Unsupported("dynamic addition");
                 case "Format":return "display("+Expr(a[0])+")";
                 case "Print":return "out("+Expr(a[0])+")";
                 case "Finite":return "safe("+Number(a[0])+")";
@@ -140,7 +147,10 @@ sealed class Native {
                     string action=(string)((ConstantExpression)a[0]).Value;
                     return "combine("+Expr(a[1])+","+(action=="scale" ? "nullptr,"+Number(a[2])+",2" :
                         Expr(a[2])+",0,"+(action=="vectorAdd" ? "0" : "1"))+")";
+                case "TextLength":
                 case "Length":
+                    if(Unbox(a[0]).Type==typeof(string))return "textLength("+Expr(a[0])+")";
+                    if(name=="TextLength")throw Unsupported("dynamic text conversion");
                     if(Unbox(a[0]).Type!=typeof(Values))throw Unsupported("text length");
                     return "double(values("+Expr(a[0])+").size())";
                 case "NumericRange":return "range("+Number(a[0])+","+Number(a[1])+")";

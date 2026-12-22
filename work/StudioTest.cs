@@ -75,7 +75,7 @@ class InterfaceTest {
                 if(mode==0){
                     var search=(TextBox)Field(popup,"query");
                     var results=(ListBox)Field(popup,"results");
-                    if(results.Items.Count!=36)throw new Exception("Example count");
+                    if(results.Items.Count!=48)throw new Exception("Example count");
                     Grab(popup,"examples");
                     foreach(var topic in new[]{"Start here","Play","Logic","Data","Math","Projects"}){
                         search.Text=topic;
@@ -131,7 +131,7 @@ class InterfaceTest {
             if(!code.Text.EndsWith(expected))throw new Exception(code.Text+" expected "+expected);
         };
         check("+ math lis","+ math lists");check("set score 4\nprint sco","score");
-        check("+\"math\"\nprint sq","sqrt()");
+        check("+ math\nprint sq","sqrt()");
         check("fn twice(n) { return n*2 }\nprint twi","twice()");
         check("print score endl\nprint sc","print score endl");
         code.Text=prior;code.Select(0,0);
@@ -254,7 +254,7 @@ class InterfaceTest {
         Call(window,"Run");
         Wait(()=>Field(window,"stop")==null);
         if(!output.Text.Contains("return 5")) return 10;
-        code.Text="print input(\"Name? \") endl";
+        code.Text="input name \"Name? \"\nprint name endl";
         Call(window,"Run");
         var input=(TextBox)Field(window,"input");
         Wait(()=>input.Visible);
@@ -269,7 +269,7 @@ class InterfaceTest {
         Call(window,"Run");
         Wait(()=>Field(window,"stop")==null);
         if (!output.Text.Contains("Stopped")) return 4;
-        code.Text="+\"time\"\nprint \"started\" endl\nwait(60000)";
+        code.Text="+ time\nprint \"started\" endl\nwait(60000)";
         Call(window,"Run");
         Wait(()=>output.Text.Contains("started"));
         var elapsed=Stopwatch.StartNew();
@@ -294,7 +294,7 @@ class InterfaceTest {
         editor.Text="print 8 endl";
         Call(window,"Save",doc,false);
         if(File.ReadAllText(file)!="print 8 endl") return 5;
-        editor.Text="+\"files\"\nprint filesFolder() endl";
+        editor.Text="+ files\nprint filesFolder() endl";
         Call(window,"Run");
         Wait(()=>Field(window,"stop")==null);
         if (!output.Text.Contains(Path.GetDirectoryName(file))) return 11;
