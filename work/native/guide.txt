@@ -22,7 +22,7 @@ Ctrl+Shift+F       Format indentation
 Ctrl+M             Fold or unfold a block
 Ctrl+,             Theme, font size and autosave
 
-GUST TOOLS
+TEMPEST TOOLS
 
 F2 renames matching identifiers in open files.
 It includes fields and other scopes. Check the list
@@ -60,9 +60,8 @@ suggests a change. Press Enter to open, then F5.
 RELEASE NAMES
 
 Kaze uses major.minor.patch and a short name.
-Major marks breaking changes after 1.0, minor adds
-features, and patch fixes bugs. While major is zero,
-minor releases can also change the language.
+Major marks breaking changes, minor adds compatible
+features, and patch fixes bugs.
 The name stays the same for patch updates.
 
 TRY SOMETHING NEW

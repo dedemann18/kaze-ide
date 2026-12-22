@@ -1,4 +1,6 @@
-# Kaze 0.12.0 Gust
+# Kaze 1.0.0 Tempest
+
+[Downloads](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.0) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
 
 [Română](README.ro.md)
 
@@ -13,7 +15,7 @@ Kaze is a programming language and Windows editor designed to make code easy to 
 3. Confirm to install in `%LOCALAPPDATA%\Programs\Kaze`. Setup adds Kaze IDE to Start and registers both extensions. Windows may ask you to select Kaze as the default. A registered portable copy stays in place. Start the new copy from Start.
 4. For updates, run a newer installer. The same version offers repair. Setup refuses a downgrade. It works offline and never checks a server. Keep your projects outside the install folder. Setup replaces its own files, including the guides.
 
-## Gust beta
+## What's new in Tempest
 
 On a fresh install, **Change** picks a parent folder for a new Kaze subfolder. Run Setup again to update, repair or **Uninstall Kaze**. Removal requires confirmation. You can also clear preferences and build caches. Projects, drafts, saved history, packages and modified guides remain. A separately downloaded portable copy stays in place.
 
@@ -35,7 +37,7 @@ Use `get(url)`, `post(url, body)`, `put(url, body)`, `patch(url, body)`, `delete
 
 List packages with `Kaze.exe packages`. Update with `Kaze.exe update shapes.kz` or use the shared registry with `Kaze.exe update shapes`. The previous module stays in a timestamped backup. Review package source before use.
 
-## What's new in Breeze
+## Example projects
 
 Open **Examples**, enter a topic and press **Enter** to open the selected program. Press **F5** to run it. Each preview includes a small challenge. Search also works with a filename or part of the code.
 
@@ -52,7 +54,7 @@ There are 36 examples, including 14 new ones. Save file-based examples in a prac
 
 ### Release names
 
-**Kaze 0.11.0 Breeze** uses **major.minor.patch**. The first number stays zero while the language is still evolving. During this period a minor release can change syntax. After 1.0, incompatible changes raise the major number. A new feature raises the minor number and gets a new name. A bug fix raises the patch number and keeps the name, for example **0.11.1 Breeze**. Setup compares the numbers. Run `Kaze.exe --version` to see the release. The IDE and installer share `work/native/Release.cs`.
+**Kaze 1.0.0 Tempest** uses major.minor.patch. Breaking changes raise the major version, backward-compatible features raise the minor version and fixes raise the patch version. Run `Kaze.exe --version` to check your copy.
 
 ## Code completion
 

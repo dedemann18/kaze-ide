@@ -105,7 +105,7 @@ class Setup {
         root=Path.Combine(Path.GetTempPath(),"Kaze-test-"+Guid.NewGuid());exe=Path.Combine(root,"Kaze.exe");
         try{
             if(ActionFor(Detect(exe))!="Install")throw new Exception();
-            if(ActionFor(new Version(0,10,0,0))!="Update")throw new Exception("Previous release must upgrade.");
+            if(ActionFor(new Version(0,12,0,0))!="Update")throw new Exception("Previous release must upgrade.");
             CopyFiles();
             if(Detect(exe)!=version)throw new Exception("Setup and payload versions differ.");
             if(ActionFor(Detect(exe))!="Repair")throw new Exception();

@@ -1,4 +1,6 @@
-# Kaze 0.12.0 Gust
+# Kaze 1.0.0 Tempest
+
+[Descărcări](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.0) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
 
 [English](README.md)
 
@@ -13,7 +15,7 @@ Kaze este un limbaj de programare cu un editor pentru Windows, conceput pentru a
 3. Confirmă instalarea în `%LOCALAPPDATA%\Programs\Kaze`. Instalatorul adaugă Kaze IDE în meniul Start și înregistrează ambele extensii. Windows poate cere să alegi aplicația implicită. Copia portabilă înregistrată rămâne la locul ei. Pornește noua versiune din Start.
 4. Pentru actualizare, rulează un instalator mai nou. Aceeași versiune oferă repararea instalării. Instalatorul refuză revenirea la o versiune mai veche. Funcționează fără internet și nu caută actualizări pe server. Ține proiectele în alt folder. Instalatorul înlocuiește fișierele proprii, inclusiv ghidurile.
 
-## Gust beta
+## Noutăți în Tempest
 
 La prima instalare, **Change** alege folderul în care va fi creat subfolderul Kaze. Rulează din nou instalatorul pentru actualizare, reparare sau **Uninstall Kaze**. Dezinstalarea cere confirmare. Poți elimina și preferințele și memoria cache de compilare. Proiectele, ciornele, istoricul, pachetele și ghidurile modificate rămân pe disc.
 
@@ -27,7 +29,7 @@ Folosește `+ requests` și `set raspuns get("https://example.com/")`. Verifică
 
 Listează pachetele cu `Kaze.exe packages` și actualizează cu `Kaze.exe update shapes.kz`. Versiunea anterioară se salvează separat. Verifică sursa înainte de utilizare.
 
-## Noutăți în Breeze
+## Exemple
 
 Deschide **Examples**, scrie numele unui subiect și apasă **Enter** pentru a deschide programul selectat. Apasă **F5** pentru a-l rula. Fiecare previzualizare propune un mic exercițiu. Poți căuta și după numele fișierului sau după un fragment de cod.
 
@@ -44,7 +46,7 @@ Sunt 36 de exemple, dintre care 14 noi. Dacă vrei să păstrezi rezultatele lâ
 
 ### Numele versiunilor
 
-**Kaze 0.11.0 Breeze** folosește trei numere pentru versiunea majoră, versiunea minoră și corecții. Primul rămâne zero cât timp limbajul este în dezvoltare. În această etapă o versiune minoră poate schimba sintaxa. După 1.0, modificările incompatibile cresc numărul major. Funcțiile noi cresc numărul minor și aduc un nume nou. Corecțiile cresc ultimul număr și păstrează numele, de exemplu **0.11.1 Breeze**. Instalatorul compară numerele. Rulează `Kaze.exe --version` pentru a vedea versiunea. Editorul și instalatorul folosesc același fișier `work/native/Release.cs`.
+**Kaze 1.0.0 Tempest** folosește trei numere pentru schimbări incompatibile, funcții noi compatibile și corecții. Rulează `Kaze.exe --version` pentru versiunea curentă.
 
 ## Completarea codului
 

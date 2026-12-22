@@ -26,12 +26,12 @@ class Preview {
                     w.Blocked(new Version(1,1,0));Grab(w,"blocked");
                     w.Choose=null;bool removed=false;
                     w.Uninstall=clear=>{if(clear)throw new Exception("Unexpected data removal");removed=true;};
-                    w.Prompt("Repair",new Version(0,12,0),path,null);
+                    w.Prompt("Repair",new Version(1,0,0),path,null);
                     foreach(Control control in w.Controls)if(control.Text=="Uninstall Kaze")((Button)control).PerformClick();
                     Grab(w,"uninstall");w.AcceptButton.PerformClick();
                     if(!removed)throw new Exception("Uninstall not confirmed");
-                    w.Prompt("Repair",new Version(0,11,0),path,null);Grab(w,"repair");
-                    w.Prompt("Update",new Version(0,9,4),path,null);Grab(w,"update");
+                    w.Prompt("Repair",new Version(1,0,0),path,null);Grab(w,"repair");
+                    w.Prompt("Update",new Version(0,12,0),path,null);Grab(w,"update");
                     int calls=0;
                     w.Install=report=>{
                         if(++calls==1)throw new Exception("Kaze is still running. Save your work and close the editor before trying again.");
