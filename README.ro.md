@@ -1,4 +1,4 @@
-# Kaze 1.0.0 Tempest
+# Kaze 1.0.0 - Tempest
 
 [Descărcări](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.0) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
 
@@ -46,7 +46,15 @@ Sunt 36 de exemple, dintre care 14 noi. Dacă vrei să păstrezi rezultatele lâ
 
 ### Numele versiunilor
 
-**Kaze 1.0.0 Tempest** folosește trei numere pentru schimbări incompatibile, funcții noi compatibile și corecții. Rulează `Kaze.exe --version` pentru versiunea curentă.
+Kaze folosește formatul `versiune majoră.versiune minoră.corecție - numele versiunii majore`. Toate versiunile din seria 1.x se numesc **Tempest**.
+
+- O corecție mică schimbă 1.0.0 în **1.0.1 - Tempest**.
+- O funcție importantă sau rezolvarea unei erori grave schimbă 1.0.0 în **1.1.0 - Tempest**. Numărul corecției revine la zero.
+- Următoarea versiune majoră începe de la **2.0.0** și primește un nume nou.
+
+Modificările care țin doar de documentație nu schimbă versiunea.
+
+Rulează `Kaze.exe --version` pentru a vedea versiunea instalată.
 
 ## Completarea codului
 

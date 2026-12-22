@@ -1,4 +1,4 @@
-# Kaze 1.0.0 Tempest
+# Kaze 1.0.0 - Tempest
 
 [Downloads](https://github.com/dedemann18/kaze-ide/releases/tag/v1.0.0) · [Kaze Language](https://github.com/dedemann18/kaze-language) · [Kaze Core](https://github.com/dedemann18/kaze-core) · [Kaze IDE](https://github.com/dedemann18/kaze-ide)
 
@@ -54,7 +54,15 @@ There are 36 examples, including 14 new ones. Save file-based examples in a prac
 
 ### Release names
 
-**Kaze 1.0.0 Tempest** uses major.minor.patch. Breaking changes raise the major version, backward-compatible features raise the minor version and fixes raise the patch version. Run `Kaze.exe --version` to check your copy.
+Kaze uses `major.minor.bugfix - major version name`. Every 1.x release is called **Tempest**.
+
+- A small fix takes 1.0.0 to **1.0.1 - Tempest**.
+- An important feature or a serious bug fix takes 1.0.0 to **1.1.0 - Tempest**. The bugfix number starts over at zero.
+- A new major version starts at **2.0.0** with a new name.
+
+Documentation edits alone leave the version unchanged.
+
+Run `Kaze.exe --version` to check your copy.
 
 ## Code completion
 
