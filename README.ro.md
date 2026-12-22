@@ -205,6 +205,33 @@ Alege **Export console app** sau rulează `Kaze.exe --build main.kz myapp.exe` p
 **Build native console app** acceptă un subset de operații numerice. Kaze păstrează până la 16 compilări în `%LOCALAPPDATA%\Kaze\Builds`. Modificarea programului generat, a căii sau a datei compilatorului ori a opțiunilor de compilare declanșează recompilarea. Golește acest folder după alte schimbări ale uneltelor de compilare. `KAZE_HOME` schimbă folderul de bază pentru compilări și pachete. Kaze simplifică unele calcule, inserează direct anumite funcții cu un parametru, elimină instrucțiunile inaccesibile și distribuie automat înmulțirile mari de matrice pe mai multe nuclee. Depanarea și măsurarea performanței încetinesc execuția.
 
 
+## Teste de performanță
+
+Am testat Kaze Language **1.0.0 - Tempest** și alte 11 implementări pe un AMD Ryzen 7 7800X3D cu Windows x64. Tabelul arată **timpul median în milisecunde**. Valorile mai mici indică o execuție mai rapidă.
+
+| Limbaj | Numărare numere prime | Suma radicalilor | Crearea și însumarea unei liste | Pornire + numărare |
+|---|---:|---:|---:|---:|
+| Java | 1,315 | 0,445 | 0,267 | 122,15 |
+| Rust | 1,335 | 0,447 | 0,153 | 36,74 |
+| C++ | 1,341 | 0,447 | 0,148 | 28,85 |
+| C | 1,343 | 0,446 | 0,078 | 26,10 |
+| C# | 1,344 | 0,447 | 0,190 | 51,39 |
+| JavaScript | 1,366 | 0,447 | 0,272 | 82,95 |
+| TypeScript | 1,380 | 0,447 | 0,253 | 106,72 |
+| Go | 1,610 | 0,442 | 0,110 | 36,36 |
+| **Kaze** | **2,679** | **0,363** | **0,275** | **116,87** |
+| PHP | 22,596 | 4,630 | 3,252 | 84,94 |
+| Python | 30,635 | 8,993 | 4,975 | 88,29 |
+| PowerShell | 41,178 | 259,822 | 11,456 | 424,22 |
+
+Primele trei coloane includ câte 45 de execuții cronometrate după încălzire. Am numărat numerele prime până la 50.000 prin împărțiri succesive, am însumat 200.000 de rădăcini pătrate și am creat o listă de 100.000 de numere, apoi i-am însumat elementele. Ultima coloană include pornirea procesului, numărarea numerelor prime, afișarea rezultatului și închiderea procesului, pe baza a nouă lansări. Am exclus timpul de compilare a executabilelor.
+
+Kaze a avut cel mai mic timp median la suma radicalilor. Rust și C++ au numărat numerele prime în aproximativ jumătate din timpul necesar în Kaze. Rezultatele depind de program, mediul de execuție și calculator. JavaScript și TypeScript au rulat ambele pe Node.js.
+
+**Exportul nativ** a redus timpul de pornire. Într-un test separat cu nouă lansări, același program de numărare a numerelor prime a durat 27,30 ms ca executabil nativ exportat din Kaze IDE, 110,49 ms prin Kaze CLI, 27,16 ms în C++ și 32,55 ms în Rust.
+
+[Instrucțiuni și versiuni de compilatoare](benchmarks/README.md) · [Rezultate](benchmarks/results.csv) · [Măsurători brute](benchmarks/samples.json) · [Export nativ](benchmarks/native.json)
+
 ## Cod sursă și teste
 
 Dezarhivează proiectul pe Windows. Ai nevoie de .NET Framework 4.8, PowerShell și Node.js pentru testele de regresie. Din folderul proiectului rulează

@@ -1,0 +1,6 @@
++"math"
+set total 0
+i from 1 200000 {
+    set total total + sqrt(i)
+}
+print total

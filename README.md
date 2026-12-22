@@ -213,6 +213,33 @@ Choose **Export console app** or run `Kaze.exe --build main.kz myapp.exe` for a 
 **Build native console app** supports a smaller numeric subset. Its local cache stores up to 16 builds under `%LOCALAPPDATA%\Kaze\Builds`. A change in the generated program, compiler path or timestamp, or build flags triggers a new build. Clear the folder after other toolchain changes. `KAZE_HOME` overrides the base directory for builds and packages. Kaze optimizes simple arithmetic, inlines selected one-argument functions, skips unreachable instructions and automatically divides large matrix products across CPU cores. Debugging and profiling add overhead.
 
 
+## Benchmarks
+
+Kaze Language **1.0.0 - Tempest** and 11 other implementations ran the same three tasks on an AMD Ryzen 7 7800X3D running Windows x64. These are **median milliseconds**. Lower is faster.
+
+| Language | Count primes | Sum square roots | Build and sum a list | Launch + primes |
+|---|---:|---:|---:|---:|
+| Java | 1.315 | 0.445 | 0.267 | 122.15 |
+| Rust | 1.335 | 0.447 | 0.153 | 36.74 |
+| C++ | 1.341 | 0.447 | 0.148 | 28.85 |
+| C | 1.343 | 0.446 | 0.078 | 26.10 |
+| C# | 1.344 | 0.447 | 0.190 | 51.39 |
+| JavaScript | 1.366 | 0.447 | 0.272 | 82.95 |
+| TypeScript | 1.380 | 0.447 | 0.253 | 106.72 |
+| Go | 1.610 | 0.442 | 0.110 | 36.36 |
+| **Kaze** | **2.679** | **0.363** | **0.275** | **116.87** |
+| PHP | 22.596 | 4.630 | 3.252 | 84.94 |
+| Python | 30.635 | 8.993 | 4.975 | 88.29 |
+| PowerShell | 41.178 | 259.822 | 11.456 | 424.22 |
+
+The first three columns cover 45 timed runs per task after warmup. We counted primes through 50,000 by trial division, summed 200,000 square roots, and built and summed a list of 100,000 numbers. The final column includes starting the process, counting primes, printing the result and exiting across nine launches. Build time is excluded.
+
+Kaze had the lowest median for square roots. Rust and C++ took about half as long as Kaze to count primes. These results depend on the workload, runtime and hardware. JavaScript and TypeScript both ran on Node.js.
+
+**Native export** made the biggest difference to launch time. In a separate nine-launch test, the same prime program took 27.30 ms as a Kaze IDE native export, 110.49 ms through the Kaze CLI, 27.16 ms in C++ and 32.55 ms in Rust.
+
+[Run the tests and see compiler versions](benchmarks/README.md) · [Results](benchmarks/results.csv) · [Raw timings](benchmarks/samples.json) · [Native export timings](benchmarks/native.json)
+
 ## Source and tests
 
 From the extracted source archive on Windows with .NET Framework 4.8, PowerShell and Node.js for the regression suite, run
