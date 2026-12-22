@@ -1,0 +1,19 @@
+name: Windows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: pwsh
+        run: ./build.ps1
+      - run: node work/check.js
+      - run: node work/check-examples.js
+      - run: node work/requests-test.js
+      - shell: pwsh
+        run: ./work/release-tests.ps1

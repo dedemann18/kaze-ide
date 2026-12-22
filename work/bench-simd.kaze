@@ -1,0 +1,10 @@
++"sequence"
++"vectors"
++"stats"
+set a range(1,10000)
+set b range(10000,1)
+set answer 0
+repeat 10 {
+    set answer answer + sum(vectorAdd(a,b))
+}
+print answer

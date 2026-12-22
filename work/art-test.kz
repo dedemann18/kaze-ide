@@ -1,0 +1,15 @@
++ windows graphics keyboard mouse images testing
+window("Frame test",400,300)
+gradient("#152538","#0C1827")
+line(0,0,400,300,"#57E3D0")
+circle(200,150,50,"#FF8555")
+rectangle(10,10,40,30,"#FFFFFF")
+drawText("Test",20,200,12,"#FAFAFA")
+render()
+assert windowOpen()
+print keyDown("Space") " " mouseX() " " mouseDown() endl
+saveFrame("frame.png")
+assert imageWidth("frame.png") > 0
+closeWindow()
+assert not windowOpen()
+print "Drawing passed" endl

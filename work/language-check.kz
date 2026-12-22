@@ -1,0 +1,40 @@
++ testing maps
+set age int 16
+age += 1
+age *= 2
+age -= 4
+age /= 3
+age %= 6
+expect(age,4)
+set pi number 3.14
+set city text "Bucharest"
+set ready bool true
+set items list [1,2]
+set dictionary map map()
+put(dictionary, "key", 12)
+expect(dictionary.key,12)
+expect("Next {age+1} in {city}", "Next 5 in Bucharest")
+set bad false
+try { set age 0.1 } catch reason { set bad true }
+expect(bad,true)
+set bad false
+try { set city 5 } catch reason { set bad true }
+expect(bad,true)
+fn score(n, more = 5) { return n+more, n*2 }
+set a, b score(4)
+expect(a,9)
+expect(b,8)
+struct Team { name, points }
+set team Team(city,a)
+set team.points b
+enum Choice { first, second }
+match Choice.second {
+    Choice.first { throw "Wrong choice" }
+    Choice.second { expect(team.points,8) }
+    else { throw "Unknown choice" }
+}
+async fn count(n) { return n+1 }
+set job count(40)
+set answer await job
+expect(answer,41)
+print "Language checks passed." endl

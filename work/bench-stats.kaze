@@ -1,0 +1,8 @@
++"sequence"
++"stats"
+set data range(1, 20000)
+set total 0
+repeat 100 {
+    increase total by mean(data)
+}
+print total

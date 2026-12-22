@@ -1,0 +1,19 @@
++"math"
++"lists"
+set a [1,2,3]
+i from 4 9 {
+    push(a,i)
+}
+set total 0
+n in a {
+    if n is 2 { continue }
+    increase total by n
+}
+print "Kaze " total " °" endl
+i from 10 1 step -2 {
+    if i is 4 { break }
+    print i endl
+}
+repeat 3 { print sqrt(16) endl }
+print len(a) endl
+print "quote \" slash \\ test 🌐" endl

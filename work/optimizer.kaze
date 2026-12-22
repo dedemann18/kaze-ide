@@ -1,0 +1,59 @@
++"time"
++"math"
++"lists"
++ strings
++"stats"
+set total 10
+i from -10 13 { increase total by i }
+assert total is 46
+i from 3 2 { set total total+i }
+assert total is 46
+i from 2 4 { decrease total by i }
+assert total is 37
+i from 1 5 { set total i+total }
+assert total is 52
+i from 1 5 { increase total by 0.5 }
+assert total is 54.5
+set total 9007199254740992
+i from 1 5 { increase total }
+assert total is 9007199254740992
+set total 0
+i from 1 6 { set total total+total }
+assert total is 0
+set total 2
+i from 1 6 { set total total+total }
+assert total is 128
+i from 1 2 { set i i+1 }
+set v []
+assert push(v, 3) is 1
+assert len(v) is 1
+assert len("🎉") is 1
+assert textLength("ab🎉") is 3
+assert len("ab🎉") is 3
+assert len("") is 0
+set mixed "a🍊🌈z"
+assert mixed[3] is "z"
+assert mixed[2] is "🌈"
+assert mixed[1] is "🍊"
+try {
+    print mixed[5]
+    throw "invalid index accepted"
+} catch problem {
+    assert problem is "Index outside the text."
+}
+assert mixed[3] is "z"
+assert mixed[0] is "a"
+assert sum([]) is 0
+assert mean([2,4,6]) is 4
+assert variance([2,4]) is 1
+assert sqrt(9) is 3
+assert min(3,4) is 3
+assert pow(2,3) is 8
+try {
+    print sqrt(-1)
+    throw "invalid square root accepted"
+} catch err {
+    assert err is "Expected a finite number."
+}
+wait(1)
+print "passed" endl

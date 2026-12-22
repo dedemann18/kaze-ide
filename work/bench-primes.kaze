@@ -1,0 +1,15 @@
+set count 0
+n from (2, 50000) {
+    set divisor 2
+    while divisor*divisor <= n {
+        if n mod divisor is 0 {
+            break
+        }
+        set divisor divisor+1
+    }
+    if divisor*divisor > n {
+        set count count+1
+    }
+}
+print count
+

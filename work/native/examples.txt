@@ -1,0 +1,37 @@
+basics|Start here|Add two numbers|Change x and count how many sums print.
+greeting|Start here|Say hello|Print the name in lowercase instead.
+double|Start here|Double it twice|Call doubleIt once more to multiply by eight.
+countdown|Start here|Count down|Start at ten and change the final message.
+table|Start here|Times table|Extend the table to twelve rows.
+staircase|Start here|Draw a staircase|Change the block to a star and build ten steps.
+dice|Play|Roll two dice|Give each die eight sides.
+guess|Play|Guess the number|Try a range of 1 to 15 and four guesses.
+quiz|Play|Quick quiz|Add a fourth question and update the total.
+adventure|Play|River adventure|Write another ending for the right fork.
+palindrome|Play|Mirror words|Ignore commas as well as spaces.
+flashcards|Play|Flashcards|Add a question and its matching answer.
+functions|Logic|Factorials|Print the factorial of zero too.
+primes|Logic|First primes|Ask how many primes to print using input i.
+prime-test|Logic|Build a prime test|Try prime with 1, 2 and 25.
+pointers|Logic|Follow a pointer|Change the function to triple the value.
+validation|Logic|Catch an error|Try a negative age, then a valid one.
+jobs|Logic|Background jobs|Start two jobs before awaiting either one.
+lists|Data|Sort scores|Print the median alongside the mean.
+strings|Data|Split a sentence|Add another color and change the separator.
+inventory|Data|Fruit inventory|Add oranges and print their count.
+words|Data|Count words|Change the sentence and predict the counts.
+team|Data|Team scores|Change the default bonus and the team side.
+leaderboard|Data|Find the winner|Add a runner who finishes in 13 seconds.
+distance|Math|Measure a line|Move the finish to the point [6, 8].
+temperature|Math|Celsius to Fahrenheit|Find the temperature where both scales agree.
+vectors|Math|Vector distance|Predict the distance from [1, 1] to [4, 5].
+totals|Math|Check a matrix|Change a matrix entry and update the test.
+palette|Math|Mix colors|Choose two new hex colors for the gradient.
+timer|Math|Timed countdown|Change the delay to half a second.
+postcard|Projects|Save a postcard|Choose a new filename and write a greeting.
+rainfall|Projects|Plot a week of rain|Use lineChart and a new filename.
+books|Projects|Reading list|Change the page limit in the SQLite query.
+counter|Projects|Click counter|Make each click add two.
+notes|Projects|Notes app|Add a button to clear the text area.
+paint|Projects|Light trails|Change the circle size and click color.
+

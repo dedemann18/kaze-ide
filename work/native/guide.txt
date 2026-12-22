@@ -1,0 +1,314 @@
+KAZE  {release}  /    Quick guide
+
+Ctrl+Enter or F5   Run or stop
+Esc                Stop the running program
+Ctrl+K             Search commands and open tabs
+Ctrl+`             Hide or show the console
+Ctrl+N / O / S     New, open, save
+Ctrl+Shift+S       Save as
+Ctrl+W / Ctrl+Tab  Close or switch tabs
+Ctrl++ / Ctrl+-    Change text size
+F1                 Open this guide
+Ctrl+Space         Show suggestions
+Up / Down          Choose a suggestion
+Enter / Tab        Accept it. Esc dismisses it.
+
+F9 / F6 / F10      Breakpoint, debug, step
+F7                 Profile the program
+Ctrl+Shift+O       Open a project folder
+Ctrl+B             Toggle project files
+Ctrl+F or Ctrl+H   Find and replace in open tabs
+Ctrl+Shift+F       Format indentation
+Ctrl+M             Fold or unfold a block
+Ctrl+,             Theme, font size and autosave
+
+GUST TOOLS
+
+F2 renames matching identifiers in open files.
+It includes fields and other scopes. Check the list
+before accepting. F12 or Ctrl+click finds the first
+declaration in the current tab, then other open tabs.
+Ctrl+Z can restore up to ten earlier saved versions
+of a file, kept locally in Kaze/History.
+In Ctrl+K search for Insert, Design a window, Git,
+Choose export icon, Generate Markdown or Update.
+In Preferences you can enable GitHub update checks.
+
+REQUESTS
+
++ requests json
+set reply get("https://example.com/")
+print reply.status endl
+
+Check reply.ok before reading reply.body. For JSON
+use fromJson(reply.body). Use env("MY_KEY") for a
+secret outside the source file. Do not print it.
+
+UNSAVED CHANGES
+
+Any unsaved tab can pause Windows shutdown, restart
+or sign-out. Cancel in Windows, then save or discard
+your edits. Forced shutdown can still lose changes.
+Try Ctrl+K and Recover a draft after restarting.
+
+EXPLORE THE EXAMPLES
+
+Search by topic, filename or code. Try Start here,
+Play, Logic, Data, Math or Projects. Each preview
+suggests a change. Press Enter to open, then F5.
+
+RELEASE NAMES
+
+Kaze uses major.minor.patch and a short name.
+Major marks breaking changes after 1.0, minor adds
+features, and patch fixes bugs. While major is zero,
+minor releases can also change the language.
+The name stays the same for patch updates.
+
+TRY SOMETHING NEW
+
+fn score(points, bonus = 2) {
+    return points + bonus, bonus
+}
+set age int 16
+age += 1
+set total, extra score(7)
+print "Age {age}, score {total}." endl
+
+Types are optional. Try int, number, text, bool,
+list or map after the name. Use {{ for a literal {.
+Open team.kaze for struct, enum and match.
+Open jobs.kaze for async fn and await. Pass
+simple values and await each result before exit.
+Try paint.kaze for drawing and mouse input.
+Try totals.kaze for matrices, JSON and testing.
+
+Import local code on a line of its own.
++ "utilities.kz"
+Save imported files before running. For reusable
+single-file packages, use Ctrl+K, Install a local
+package, then write use shapes for shapes.kz.
+Load only trusted code.
+
+Ctrl+K also opens recovery drafts, preferences,
+and Export console app. This creates a Windows
+EXE with the full runtime and embedded source.
+Move images and other assets beside the EXE.
+
+Type (, [ or { to insert a matching closer.
+Type a closing bracket to skip over it. Select text
+first to wrap it. Backspace removes an empty pair.
+
+Use Examples for runnable programs. Choose Libraries to
+insert an include at the top of the current file.
+
+Import several libraries on one line with spaces.
++ math lists time
+
+VALUES AND OUTPUT
+
+>> A comment starts with two greater-than signs.
+set x 5
+set ct y 10
+print "Total = " x+y endl
+
+Use set to create or update a variable. ct locks its
+binding. Older files using set constant also work.
+print joins values. endl begins a new line.
+
+INPUT
+
+input name "Your name? " age "Your age? "
+print name " will turn " age+1 endl
+
+Numbers, true, false and null are detected automatically.
+Use set code inputText("Code? ") to keep leading zeros.
+Each name gets one line. Its optional prompt
+comes after it. New names are declared automatically.
+input x y "Second value? " reads x without a prompt.
+
+LOOPS AND CONDITIONS
+
+set i from 1 10 {
+    if i mod 2 is 0 {
+        print i endl
+    }
+}
+
+set declares i inside the loop. Both ends count. Try i from 10 1 step -1.
+while repeats a block while a condition holds.
+break ends the loop. continue skips to the next pass.
+Compare with is, ==, !=, <, >, <= and >=.
+Combine conditions with and, or and not.
+Use +, -, *, /, mod or %, and ** for powers.
+
+FUNCTIONS
+
+fn square(x) {
+    return x*x
+}
+print square(7) endl
+
+LISTS
+
++ lists
+set names ["Sam", "Kai"]
+push(names, "Ash")
+set names[0] "Jay"
+name in names {
+    print name endl
+}
+
+Positions start at 0. Assigning a list shares its items.
+A ct list still allows changes to its contents.
+
+POINTERS
+
+set score 1
+set p &score
+set *p 42
+print "Score = " *p endl
+
+& creates a pointer to a variable or list item.
+* follows the pointer. Kaze manages the memory.
+
+REPETITION
+
+set total 0
+repeat 4 times {
+    increase total by 3
+}
+decrease total by 1
+print total endl
+
+Use for each item in items with lists, text or map keys.
+Text indexing starts at zero like list indexing.
+
+MAPS
+
++ maps
+set player map()
+put(player, "score", 10)
+set player["score"] 20
+print player["score"] endl
+
+Use put for new text keys. Brackets read and update
+existing keys. getOr returns a default for missing keys.
+
+ERRORS AND TESTING
+
+try {
+    assert 2 + 2 is 4, "Check the sum."
+    throw "Something went wrong."
+} catch problem {
+    print problem endl
+}
+
+catch handles runtime errors. A failed assertion ends
+the program unless it runs inside a try block.
+
+TIME AND OUTPUT
+
++ time
+set i from 1 10 {
+    print i endl
+    wait(250)
+}
+
+wait takes milliseconds. Stop or Esc
+interrupts a wait. The console keeps recent text in
+view and uses temporary storage for larger runs.
+Use Save in the console toolbar for the complete log
+before clearing, rerunning or closing the window.
+
+NATIVE CONSOLE BUILDS
+
+Use Ctrl+K and choose Build native console app.
+Kaze turns supported code into an optimized x64
+EXE using Clang (MinGW). The EXE can run without
+Kaze or Clang. Build once, then run in a terminal.
+
+Kaze.exe --native example.kz example.exe
+Kaze.exe --info
+
+Use a fresh output name in the terminal. The IDE
+can ask before replacing an existing app.
+Set KAZE_CXX to the full path of clang++.exe or
+put it on PATH. The IDE can also ask you to pick it.
+
+Native builds support numbers, loops, comparisons,
+numeric functions and lists, math and printing.
+Use Run for dynamic values, pointer access, files,
+input and other unsupported features. Use Export
+Windows app for graphical programs.
+
+PERFORMANCE
+
+Numeric lists use contiguous storage. They switch
+to individual cells when you mix types, take item
+addresses or need a mutable iteration snapshot.
+Kaze uses SIMD for numeric vector operations when
+available. No special syntax is needed.
+
+WINDOWS APPS
+
++ windows
+window("Welcome", 300, 120)
+button("ok", "Hello", 20, 20, 260, 64)
+while nextEvent() is "ok" {
+    setText("ok", "You clicked!")
+}
+
+Create one window at a time. Give each control a
+unique name, text, x, y, width and height in pixels.
+Colors use #RRGGBB. nextEvent() shows the window
+and waits for a button or check box. It returns
+the control name, or "" when the window closes.
+Use showWindow() to display it before waiting.
+The program ending also closes the window.
+
+Try Counter or Notes in Examples. Use Ctrl+K and
+choose Export Windows app to save a standalone EXE.
+It includes your script and runs on Windows with
+.NET Framework 4.8. Extra data files are separate.
+Relative paths start beside the EXE. Use textBox
+and label instead of console input and print.
+
+FILES
+
++ files
+print filesFolder() endl
+if not fileExists("hello.txt") {
+    writeFile("hello.txt", "Hello from Kaze!")
+}
+print readFile("hello.txt") endl
+
+Relative paths start beside your saved .kz or .kaze
+script. Unsaved tabs use %LOCALAPPDATA%/Kaze/Files.
+Use / in paths. Both paths for copy and rename
+follow the same rule. Examples (use your own paths)
+
+createFolder("data")
+writeFile("data/message.txt", "Hello")
+print readLines("data/message.txt") endl
+print listFilesAt("data") endl
+print readFile("C:/Docs/notes.txt") endl
+
+Only run scripts you trust. They can change files
+anywhere your Windows account has access.
+
+createFile requires a new name. writeFile replaces
+the contents. appendFile adds text. deleteFile
+permanently removes the named file.
+
+STRING HELPERS
+
++ strings
+print textLength("Kaze") endl
+print findText("Kaze", "az") endl
+print splitOnAny("a,b,c", ",") endl
+
+String functions return new values. Searches use
+zero-based positions and return -1 for no match.
+compareText returns -1, 0 or 1. splitOnAny returns a list.
+

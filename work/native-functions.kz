@@ -1,0 +1,14 @@
++"sequence"
++"math"
+fn triple(x) {
+    return x*3
+}
+fn fib(n) {
+    if n < 2 { return n }
+    return fib(n-1) + fib(n-2)
+}
+set values range(7,11)
+print triple(values[3]) endl
+print fib(15) endl
+print sqrt(9) + triple(10) endl
+print values endl

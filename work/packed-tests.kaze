@@ -1,0 +1,79 @@
++"lists"
++"vectors"
++"queue"
++"sequence"
++"stats"
+set data range(1, 9)
+set alias data
+set data[1] 22
+assert alias[1] is 22
+set data[1] 2
+assert sum(data) is 45
+assert mean(data) is 5
+assert dot(data,data) is 285
+assert magnitude([3,4,0,0,0]) is 5
+assert vectorDistance(data,data) is 0
+assert vectorAdd(data,data)[8] is 18
+assert vectorSubtract(data,data)[7] is 0
+assert scale(data,3)[4] is 15
+assert dot([],[]) is 0
+try {
+    print scale([1,1e308,1,1,1],2)
+    throw "overflow missed"
+} catch e {
+    assert e is "Expected a finite number."
+}
+set saved &data[1]
+i from 1 200 { push(data,i) }
+set *saved 99
+assert data[1] is 99
+dequeue(data)
+assert *saved is 99
+set data[0] "hello"
+assert *saved is "hello"
+clear(data)
+assert *saved is "hello"
+assert len(alias) is 0
+set mixed [1,2,3]
+push(mixed,"a")
+push(mixed,[4,5])
+assert mixed[3] is "a"
+assert mixed[4][1] is 5
+set values [1,2,3]
+set total 0
+x in values {
+    increase total by x
+    set values[2] 7
+    push(values,100)
+}
+assert total is 10
+assert len(values) is 6
+set second [1,2,3]
+set sum2 10
+n in second { set sum2 sum2+n }
+assert sum2 is 16
+set change [1,"a",2]
+set firstValue 5
+n in change { increase firstValue by n }
+assert firstValue is "6a2"
+set num 2
+set ptr &num
+set *ptr "mixed"
+assert num is "mixed"
+set newptr &ptr
+set * *newptr 7
+assert num is 7
+set a [5,3,7]
+assert sorted(a)[0] is 3
+assert reverse(a)[0] is 7
+assert slice(a,1,2)[0] is 3
+assert pop(a) is 7
+set a[0] 6
+assert first(a) is 6
+set a[0] "foo"
+assert first(a) is "foo"
+set words "kaze"
+set words [1,2,3]
+assert words[2] is 3
+print "packed tests passed" endl
+

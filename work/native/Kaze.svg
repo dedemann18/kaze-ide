@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Kaze</title>
+  <path fill="#4EE5E0" d="M 0 0 L 36 0 L 36 50 L 46 50 C 79 50 100 68 100 100 L 0 100 Z"/>
+  <path fill="#FF7D6D" d="M 36 50 C 36 16 54 0 85 0 L 100 0 C 100 32 82 50 49 50 Z"/>
+</svg>

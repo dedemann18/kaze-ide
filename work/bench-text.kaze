@@ -1,0 +1,6 @@
+set text "Kaze is a language for everyone. 🌍"
+set total 0
+i from 1 50000 {
+    increase total by len(text)
+}
+print total

@@ -1,0 +1,7 @@
++"format"
+set message repeatText("Hello🌍", 180)
+set count 0
+i from 0 (len(message)-1) {
+    if message[i] is "🌍" { increase count }
+}
+print count

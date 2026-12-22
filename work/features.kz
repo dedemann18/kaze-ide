@@ -1,0 +1,28 @@
++ testing files matrix json maps physics regex database archive charts images threads sequence system terminal
+set a fromJson("{\"names\":[1,2],\"test\":true}")
+expect(a.names[1],2)
+expect(fromJson(toJson(a)).test,true)
+expect(matches("abc123","[0-9]+"),true)
+expect(findMatches("abc12","[0-9]")[1],"2")
+expect(replaceMatches("cat","a","o"),"cot")
+expectNear(fallDistance(2,9.81),19.62,0.001)
+expect(circlesTouch(0,0,2,4,0,2),true)
+expect(transpose([[1,2],[3,4]])[1][0],2)
+expect(matrixMultiply(identity(2),[[7,8],[9,10]])[0][1],8)
+expect(parallelScale(range(1,70000),2)[69999],140000)
+print cpuCount() " " memoryUsed() " " memoryTotal() endl
+set db "teams.db"
+executeSql(db,"create table scores (name text, total int)",[])
+executeSql(db,"insert into scores values(?,?)",["Mira",9])
+set rows querySql(db,"select name,total from scores where total>?",[5])
+expect(rows[0].name,"Mira")
+expect(rows[0].total,9)
+writeFile("a.txt","Kaze")
+zipFile("a.txt","a.zip")
+expect(zipText("a.zip","a.txt"),"Kaze")
+unzipFile("a.zip","a.txt","copy.txt")
+expect(readFile("copy.txt"),"Kaze")
+barChart([1,4,3],"chart.png")
+resizeImage("chart.png","tiny.png",32,16)
+expect(imageWidth("tiny.png"),32)
+print progressBar(1,1) " passed" endl
